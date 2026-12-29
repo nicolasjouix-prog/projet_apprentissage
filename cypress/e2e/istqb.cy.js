@@ -95,6 +95,7 @@ describe("Application de révision ISTQB", () => {
       const questions = JSON.parse(win.eval("JSON.stringify(questions)"));
 
       expect(questions, "banque de questions non vide").to.be.an("array").and.not.be.empty;
+      expect(questions, "exactement soixante questions").to.have.length(60);
       questions.forEach((question, index) => {
         expect(question.chapter, `question ${index + 1}: chapitre`).to.be.a("string").and.not.be
           .empty;

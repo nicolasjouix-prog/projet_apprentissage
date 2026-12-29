@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISTQB Sprint — Entraînement Fondation</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -111,208 +111,670 @@
   <script>
     const questions = [
       // ==========================================================
-      // BANQUE ISTQB — comment clair : collez ici vos nouvelles questions
-      // Format : { chapter, level, objective, question, options:[{text,reason?}], answer: index, explanation }
-      // Les questions doivent être haut niveau et basées strictement sur le syllabus v4.0.
+      // BANQUE ISTQB — collez ici les prochaines questions
+      // Format : { chapter, level, objective, question, options:[{text,reason?}], answer:index, explanation }
+      // Questions basées sur le syllabus Foundation Level v4.0, réparties sur ses six chapitres.
       // ==========================================================
-      {chapter:"1 — Fondamentaux",level:"K3",objective:"FL-1.2.3",question:"Lors d'une revue statique, un analyste constate qu'une formule est absente d'une spécification. Quelle séquence décrit correctement les concepts ?",options:[
-        {text:"Une défaillance est constatée, puis transformée en défaut."},{text:"Une erreur d'auteur crée directement une défaillance sans défaut."},{text:"Une erreur humaine peut produire un défaut dans la spécification ; la cause fondamentale doit être recherchée."},{text:"Une anomalie devient automatiquement une cause racine."}],answer:2,explanation:"Le syllabus distingue l'erreur humaine, le défaut produit dans un artefact, la défaillance lors d'une exécution et la cause racine qui explique l'apparition du problème. Dans une revue statique, le défaut peut être constaté directement, sans défaillance (chapitre 1.2.3)."},
-      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.1.2",question:"Une défaillance est reproduite après un test. Quelle activité appartient au débogage plutôt qu'au test ?",options:[
-        {text:"Comparer le résultat obtenu au résultat attendu."},{text:"Diagnostiquer la cause du défaut puis corriger le code."},{text:"Programmer puis exécuter un test de régression."},{text:"Enregistrer le résultat dans un log de test."}],answer:1,explanation:"Lorsqu'un test dynamique provoque une défaillance, le débogage consiste à trouver la cause, analyser les causes et corriger le défaut. Le test peut ensuite confirmer que le correctif est efficace (chapitre 1.1.2)."},
-      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.3.1",question:"L'équipe a passé quatre mois à répéter exactement les mêmes cas de régression sans trouver de défaut nouveau. Quel principe est le plus directement illustré ?",options:[
-        {text:"Le test exhaustif est possible avec assez de temps."},{text:"Les tests perdent de leur efficacité s'ils sont répétés sans évolution."},{text:"Les tests montrent toujours l'absence de défauts."},{text:"L'usure des tests n'affecte que les tests exploratoires."}],answer:1,explanation:"Le principe d'usure des tests indique que la répétition des mêmes tests les rend progressivement moins efficaces pour détecter de nouveaux défauts. Il faut modifier les tests ou les données et écrire de nouveaux tests (chapitre 1.3)."},
-      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.4.1",question:"À quel moment du processus de test doit-on répondre principalement à « que faut-il tester ? » ?",options:[
-        {text:"Lors de la planification des tests."},{text:"Lors de l'analyse de test."},{text:"Lors de l'exécution des tests."},{text:"Lors de la clôture des tests."}],answer:1,explanation:"L'analyse de test identifie les caractéristiques testables, les conditions de test prioritaires et les risques associés. Elle répond donc à « que tester ? » (chapitre 1.4.1)."},
-      {chapter:"1 — Fondamentaux",level:"K3",objective:"FL-1.4.4",question:"Un responsable veut prouver que chaque exigence a fait l'objet d'au moins un test. Quelle relation est la plus pertinente ?",options:[
-        {text:"Résultats de test vers risques."},{text:"Cas de test vers exigences."},{text:"Risques vers environnement de test."},{text:"Défauts vers plan de test."}],answer:1,explanation:"La traçabilité des cas de test vers les exigences permet de vérifier que les exigences sont couvertes. Elle soutient aussi l'évaluation de la couverture (chapitre 1.4.4)."},
-      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.5.3",question:"Une équipe critique une trop forte indépendance du test car les testeurs connaissent mal les contraintes métier. Quel est l'inconvénient décrit ?",options:[
-        {text:"Les testeurs indépendants trouvent forcément moins de défauts."},{text:"L'indépendance empêche toute détection de défauts."},{text:"Les testeurs indépendants peuvent être isolés et devenir un goulot d'étranglement."},{text:"L'indépendance supprime la nécessité de planifier les tests."}],answer:2,explanation:"L'indépendance peut isoler les testeurs, réduire la collaboration, créer des problèmes de communication et être perçue comme un goulot d'étranglement. Elle reste utile pour compléter les perspectives (chapitre 1.5.3)."},
-      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.1.1",question:"Dans un projet séquentiel, que peut-on anticiper comparativement à un projet Agile ?",options:[
-        {text:"Les tests dynamiques débutent obligatoirement avant les revues."},{text:"Les testeurs peuvent rejoindre la revue, l'analyse et la conception dès les phases initiales."},{text:"Il n'existe jamais de test de régression."},{text:"L'automatisation doit être écartée."}],answer:1,explanation:"Dans les modèles séquentiels, les testeurs participent souvent tôt aux revues, à l'analyse et à la conception, tandis que les tests dynamiques exécutables arrivent généralement plus tard (chapitre 2.1.1)."},
-      {chapter:"2 — Cycle de vie",level:"K1",objective:"FL-2.1.2",question:"Quelle pratique est applicable à tous les modèles de cycle de vie ?",options:[
-        {text:"Le test ne doit commencer qu'après le codage."},{text:"Chaque activité de développement doit avoir une activité de test correspondante."},{text:"Tous les niveaux de test doivent être supprimés."},{text:"Les testeurs ne doivent pas participer aux revues."}],answer:1,explanation:"Une bonne pratique indépendante du modèle consiste à associer chaque activité de développement à une activité de test afin d'appliquer le contrôle qualité (chapitre 2.1.2)."},
-      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.1.4",question:"Une équipe vise des feedbacks rapides avec intégration continue et tests automatisés. Quelle pratique DevOps est la plus cohérente ?",options:[
-        {text:"Un pipeline intégrant build, tests et livraison."},{text:"Le report de tous les tests après la livraison."},{text:"L'élimination des tests manuels, y compris ceux du point de vue utilisateur."},{text:"La suppression de toute analyse statique."}],answer:0,explanation:"DevOps favorise les chaînes intégrées, CI/CD et l'automatisation dans un pipeline de livraison. Les tests manuels restent nécessaires, notamment du point de vue utilisateur (chapitre 2.1.4)."},
-      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.1.5",question:"Une équipe veut appliquer shift left sur une spécification encore ambiguë. Quelle action est appropriée ?",options:[
-        {text:"Attendre le test système pour découvrir les ambiguïtés."},{text:"Revoir la spécification du point de vue des tests."},{text:"Commencer uniquement par les tests de performance."},{text:"Écrire le code avant toute revue."}],answer:1,explanation:"Le shift left commence avec la revue précoce des spécifications pour trouver ambiguïtés, omissions et incohérences (chapitre 2.1.5)."},
-      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.2.1",question:"Une interface entre deux classes doit être testée avec un harnais minimal. Quel niveau est le plus adapté ?",options:[
-        {text:"Test d'intégration de composants."},{text:"Test d'acceptation."},{text:"Test d'intégration du système."},{text:"Test de maintenance."}],answer:0,explanation:"Les tests d'intégration de composants portent sur les interfaces et interactions entre composants. Ils dépendent de la stratégie ascendante, descendante ou big-bang (chapitre 2.2.1)."},
-      {chapter:"2 — Cycle de vie",level:"K3",objective:"FL-2.2.3",question:"Après correction d'un défaut bloquant, les tests « red » sont réexécutés, puis les modules voisins sont vérifiés. Quels tests sont réalisés ?",options:[
-        {text:"Uniquement des tests de confirmation."},{text:"Uniquement des tests non fonctionnels."},{text:"Des tests de confirmation, puis des tests de régression."},{text:"Un test statique suivi d'une clôture."}],answer:2,explanation:"Le test de confirmation vérifie la correction du défaut. Le test de régression vérifie qu'aucune conséquence négative n'est apparue dans l'objet corrigé ou ses connexions (chapitre 2.2.3)."},
-      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.3.1",question:"Une application est migrée d'une plateforme vers une autre. Quel périmètre est le plus pertinent ?",options:[
-        {text:"Tester uniquement la donnée archivée."},{text:"Tester le nouvel environnement et les modifications nécessaires au logiciel."},{text:"Supprimer tous les tests de régression."},{text:"Effectuer seulement une inspection informelle."}],answer:1,explanation:"Une migration déclenche un test de maintenance. Il faut tester l'adaptation au nouvel environnement opérationnel ainsi que les modifications éventuelles du logiciel (chapitre 2.3)."},
-      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.1.1",question:"Quel produit est le plus approprié pour une analyse statique automatisée ?",options:[
-        {text:"Du code source avec une syntaxe structurée."},{text:"Une tierce partie exécutable dont l'accès est interdit."},{text:"Une discussion orale non enregistrée."},{text:"Un service tiers déjà livré."}],answer:0,explanation:"L'analyse statique convient aux produits ayant une structure vérifiable, comme du code ou du texte à syntaxe formelle. Le code exécutable tiers indisponible est cité comme exemple non approprié (chapitre 3.1.1)."},
-      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.1.3",question:"Quel constat est exclusif du test dynamique ?",options:[
-        {text:"Constater directement une variable non déclarée."},{text:"Mesurer l'efficacité de la performance à l'exécution."},{text:"Relever une faute d'orthographe dans une exigence."},{text:"Détecter une spécification contradictoire."}],answer:1,explanation:"Le test dynamique peut mesurer des caractéristiques dépendantes de l'exécution, comme l'efficacité de la performance. Le test statique peut notamment mesurer la maintenabilité sans exécution (chapitre 3.1.3)."},
-      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.2.2",question:"Après la revue individuelle, certaines anomalies sont discutées. Quelle activité vient ensuite si les critères de sortie sont atteints ?",options:[
-        {text:"Correction puis rapport de revue."},{text:"Nouveaux tests d'exécution uniquement."},{text:"Clôture du projet sans suivi."},{text:"Estimation à trois points."}],answer:0,explanation:"Le processus comprend planification, lancement, revue individuelle, communication/analyse, puis correction et rapport. Une fois les critères de sortie atteints, le produit peut être accepté (chapitre 3.2.2)."},
-      {chapter:"3 — Test statique",level:"K1",objective:"FL-3.2.3",question:"Quel rôle assume la responsabilité générale de la revue et organise lieu/date ?",options:[
-        {text:"Auteur."},{text:"Scribe."},{text:"Responsable de la revue."},{text:"Modérateur."}],answer:2,explanation:"Le responsable de la revue assume la responsabilité générale, décide qui participe et organise lieu et date (chapitre 3.2.3)."},
-      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.2.4",question:"Quel type de revue est le plus formel et collecte des métriques pour améliorer le processus ?",options:[
-        {text:"Revue informelle."},{text:"Relecture technique."},{text:"Revue technique."},{text:"Inspection."}],answer:3,explanation:"L'inspection suit le processus générique complet, vise le maximum d'anomalies, recueille des métriques et interdit à l'auteur d'être réviseur ou scribe (chapitre 3.2.4)."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.1",question:"Champ montant : saisies valides de 1 à 100. Deux ensembles invalides sont possibles : 0 et inférieur, puis 101 et supérieur. Avec la couverture Each Choice, combien de tests au minimum faut-il pour couvrir chaque partition ?",options:[
-        {text:"1."},{text:"2."},{text:"3."},{text:"4."}],answer:2,explanation:"Il existe une partition valide [1..100] et deux partitions invalides : en dessous de 1 et au-dessus de 100. La couverture Each Choice exige qu'au moins une valeur de chaque partition soit exercée, donc trois tests (chapitre 4.2.1)."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.2",question:"Pour une entrée limitée à 18 ans inclus (valeur limite 18), quelle paire vérifie les deux éléments de la technique à 2 valeurs ?",options:[
-        {text:"17 et 18."},{text:"18 et 19."},{text:"18 et 21."},{text:"17 et 19."}],answer:1,explanation:"À une limite de 18, la technique à 2 valeurs couvre la limite 18 et sa voisine la plus proche appartenant à la partition adjacente : 19 si la limite basse est concernée (18 inclus). Dans une règle x ≥ 18, ces deux éléments sont 18 et 19 (chapitre 4.2.2)."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.3",question:"Une remise dépend de : client VIP (V/F) et panier ≥ 100 € (V/F). Combien de règles réalisables contient une table complète à entrée limitée ?",options:[
-        {text:"2."},{text:"3."},{text:"4."},{text:"8."}],answer:2,explanation:"Deux conditions booléennes produisent 2 × 2 = 4 combinaisons réalisables : VV, VF, FV et FF (chapitre 4.2.3)."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.4",question:"Dans une machine, l'état Brouillon permet l'événement Publier pour passer à Publié. Quel test offre une couverture minimale des transitions valides ?",options:[
-        {text:"Visiter tous les états sans passer par chaque transition."},{text:"Exercer la transition Brouillon → Publié."},{text:"Tenter toutes les transitions non valides uniquement."},{text:"Exécuter une boucle infinie sans événement."}],answer:1,explanation:"La couverture des transitions valides exige d'exercer toutes les transitions valides uniques. Une transition particulière comme Brouillon → Publié doit donc être exercée (chapitre 4.2.4)."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.3.2",question:"Une suite atteint 100 % de couverture des branches mais pas nécessairement tous les chemins spécifiques. Quelle affirmation est exacte ?",options:[
-        {text:"Elle atteint aussi 100 % de couverture des instructions."},{text:"Elle garantit qu'aucun défaut n'existe."},{text:"Elle est toujours inférieure à la couverture des instructions."},{text:"Elle ne couvre pas les décisions."}],answer:0,explanation:"La couverture des branches englobe la couverture des instructions : 100 % des branches implique 100 % des instructions, mais la réciproque n'est pas vraie (chapitre 4.3.2)."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.4.2",question:"Lors d'une session exploratoire limitée à 45 minutes, quel élément guide principalement le testeur ?",options:[
-        {text:"Une charte de test contenant des objectifs."},{text:"Une table de décision complète."},{text:"Un rapport de clôture finalisé."},{text:"Une couverture des instructions à 100 %."}],answer:0,explanation:"Le test exploratoire basé sur session utilise une charte avec des objectifs pour guider la découverte. Les tests sont conçus, exécutés et évalués simultanément (chapitre 4.4.2)."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.5.3",question:"Une User Story doit accepter une commande seulement si le stock est disponible. Quand faut-il créer les cas positifs et négatifs selon l'ATDD ?",options:[
-        {text:"Après implémentation, pour les transformer en exigences."},{text:"Avant implémentation, à partir des critères d'acceptation."},{text:"Uniquement après mise en production."},{text:"Pendant la clôture du projet."}],answer:1,explanation:"Dans l'ATDD, les cas sont créés avant l'implémentation à partir des critères d'acceptation. On commence par les cas positifs, puis les cas négatifs (chapitre 4.5.3)."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.1.3",question:"Quel couple distingue correctement critères d'entrée et critères de sortie ?",options:[
-        {text:"Entrée : disponibilité des ressources ; sortie : couverture atteinte."},{text:"Entrée : nombre de défauts résiduels ; sortie : disponibilité du personnel."},{text:"Entrée : rapport final ; sortie : User Story."},{text:"Les deux définissent uniquement le budget."}],answer:0,explanation:"Les critères d'entrée couvrent notamment les ressources disponibles et le niveau initial de qualité. Les critères de sortie couvrent l'exhaustivité et la clôture, comme la couverture atteinte (chapitre 5.1.3)."},
-      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.4",question:"Estimation en trois points : a=6, m=9, b=18 personnes-heures. Quelle est l'estimation finale ?",options:[
-        {text:"8."},{text:"10."},{text:"11."},{text:"12."}],answer:1,explanation:"E = (a + 4m + b) / 6 = (6 + 36 + 18) / 6 = 10 personnes-heures. L'écart type vaut (18 − 6) / 6 = 2 (chapitre 5.1.4)."},
-      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.5",question:"Un test prioritaire dépend d'un autre test moins prioritaire. Comment organiser l'exécution ?",options:[
-        {text:"Toujours exécuter le test prioritaire en premier."},{text:"Exécuter le test moins prioritaire dont dépend l'autre en premier."},{text:"Supprimer toute relation de dépendance."},{text:"Exécuter les tests dans l'ordre alphabétique."}],answer:1,explanation:"Les dépendances priment sur la priorité seule : si un test important dépend d'un test moins prioritaire, ce dernier doit être exécuté en premier (chapitre 5.1.5)."},
-      {chapter:"5 — Gestion",level:"K1",objective:"FL-5.2.1",question:"Un risque a une probabilité de 0,8 et un impact de 5. Avec le niveau calculé par multiplication, quelle réponse est exacte ?",options:[
-        {text:"Le niveau de risque est 4."},{text:"Le niveau de risque est 0,16."},{text:"Probabilité et impact ne peuvent pas être combinés."},{text:"Le niveau est toujours 65 %."}],answer:0,explanation:"Dans l'approche quantitative, le niveau de risque est obtenu en multipliant la probabilité par l'impact : 0,8 × 5 = 4 (chapitre 5.2.1)."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.2.2",question:"Quel élément est un risque projet plutôt qu'un risque produit ?",options:[
-        {text:"Une mauvaise expérience utilisateur."},{text:"Une vulnérabilité de sécurité."},{text:"Une estimation inexacte retardant la livraison."},{text:"Un calcul erroné."}],answer:2,explanation:"Une estimation inexacte est un problème projet lié au contrôle du projet. Les défauts fonctionnels, la mauvaise expérience et les vulnérabilités sont des risques produit (chapitre 5.2.2)."},
-      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.5.1",question:"Un rapport de défaut dynamique doit permettre la reproduction. Quel ensemble d'informations est indispensable ?",options:[
-        {text:"Seulement l'auteur du défaut."},{text:"Identifiant, objet testé, étapes, résultats attendu/réel et sévérité."},{text:"Uniquement la date de livraison."},{text:"Le plan de test entier sans contexte."}],answer:1,explanation:"Le rapport typique inclut identifiant, objet/environnement, contexte, étapes de reproduction, résultats attendu/réel, sévérité et priorité, avec d'autres données utiles (chapitre 5.5)."},
-      {chapter:"6 — Outils",level:"K2",objective:"FL-6.1.1",question:"Quel outil soutient directement la mesure automatisée de la couverture ?",options:[
-        {text:"Un outil de collaboration."},{text:"Un outil d'exécution des tests et de couverture."},{text:"Un outil de gestion des documents uniquement."},{text:"Un tableur utilisé sans cas de test."}],answer:1,explanation:"Les outils d'exécution des tests et de couverture facilitent l'exécution automatisée et la mesure objective de la couverture (chapitre 6.1)."},
-      {chapter:"6 — Outils",level:"K1",objective:"FL-6.2.1",question:"Quel risque peut apparaître lors de l'automatisation des tests ?",options:[
-        {text:"Des tests manuels deviennent automatiquement plus appropriés."},{text:"Une trop grande dépendance à l'outil peut ignorer la réflexion humaine critique."},{text:"Aucune maintenance n'est jamais nécessaire."},{text:"Les résultats réels deviennent toujours impossibles à comparer."}],answer:1,explanation:"L'un des risques cités est la dépendance excessive à l'outil au point d'ignorer la pensée critique humaine. Les autres risques concernent les coûts, le fournisseur et la compatibilité (chapitre 6.2)."},
-      {chapter:"Examen officiel — 1",level:"K1",objective:"FL-1.1.1",question:"Lequel des énoncés suivants décrit un objectif de test valide ?",options:[
-        {text:"Prouver qu'il n'y a pas de défauts non corrigés."},{text:"Prouver qu'il n'y aura pas de défaillance après la mise en production."},{text:"Réduire le niveau de risque d'une qualité logicielle insuffisante."},{text:"Vérifier qu'il n'existe aucune combinaison d'entrée non testée."}],answer:2,explanation:"Les tests réduisent le niveau de risque en détectant les défauts et les défaillances tout en renforçant la confiance dans la qualité. Il est impossible de prouver l'absence de défauts ou de garantir l'absence de défaillances futures. Le test exhaustif de toutes les combinaisons d'entrées est impossible."},
-      {chapter:"Examen officiel — 2",level:"K2",objective:"FL-1.2.1",question:"Quel énoncé donne un exemple d'activité de test contribuant au succès ?",options:[
-        {text:"Impliquer les testeurs dès les différentes activités du cycle de vie permet de détecter les défauts plus tôt."},{text:"Les testeurs ne dérangent pas les développeurs pendant qu'ils codent."},{text:"Les testeurs collaborent avec les utilisateurs finaux pour améliorer les rapports de défaut."},{text:"Les testeurs certifiés conçoivent nécessairement de meilleurs cas de test."}],answer:0,explanation:"L'implication précoce des testeurs améliore la compréhension des décisions de conception et permet une détection plus précoce des défauts. Les développeurs et testeurs doivent collaborer ; les utilisateurs finaux ne participent pas normalement aux tests de bas niveau ; la certification ne garantit pas la qualité de conception des tests."},
-      {chapter:"Examen officiel — 3",level:"K2",objective:"FL-1.3.1",question:"Des cas de régression inchangés ont été exécutés à chaque itération et aucun nouveau défaut n'est trouvé. Quel principe explique le scepticisme ?",options:[
-        {text:"Usure des tests."},{text:"L'illusion de l'absence de défaut."},{text:"Regroupement des défauts."},{text:"Le test exhaustif est impossible."}],answer:0,explanation:"L'usure des tests indique que la répétition des mêmes tests les rend progressivement inefficaces pour trouver de nouveaux défauts."},
-      {chapter:"Examen officiel — 4",level:"K2",objective:"FL-1.4.1",question:"Une équipe décide de vérifier si un paiement peut être partagé correctement entre plusieurs utilisateurs. Cette activité appartient à quoi ?",options:[
-        {text:"Planification des tests."},{text:"Analyse de test."},{text:"Conception des tests."},{text:"Exécution des tests."}],answer:1,explanation:"Définir cette condition de test fait partie de l'analyse de test. Estimer l'effort relève de la planification, dériver les données relève de la conception et analyser un écart relevé relève de l'exécution."},
-      {chapter:"Examen officiel — 5",level:"K2",objective:"FL-1.4.2",question:"Quels facteurs influencent significativement l'approche de test ?",options:[
-        {text:"i et ii."},{text:"i, iii et iv."},{text:"ii, iv et v."},{text:"iii et v."}],answer:1,explanation:"Le SDLC, les risques produit et les exigences réglementaires influencent significativement l'approche. Les défauts précédents ont moins d'influence directe, tout comme la configuration de l'environnement."},
-      {chapter:"Examen officiel — 6",level:"K2",objective:"FL-1.4.5",question:"Lesquelles de ces tâches appartiennent principalement au rôle de testeur ?",options:[
-        {text:"Configurer les environnements de test."},{text:"Maintenir le backlog produit."},{text:"Concevoir les solutions des exigences."},{text:"Créer le plan de test."},{text:"Analyser la base de test."}],answer:[0,4],explanation:"Configurer les environnements et analyser la base de test sont des tâches techniques du testeur. Le backlog appartient au Product Owner, les solutions à l'équipe de développement et le plan principalement au test manager."},
-      {chapter:"Examen officiel — 7",level:"K2",objective:"FL-1.5.1",question:"Parmi connaissance du domaine, vision produit, esprit d'équipe, planification de l'équipe et pensée critique, lesquelles sont les plus importantes pour un testeur ?",options:[
-        {text:"ii et iv."},{text:"i, iii et v."},{text:"i, ii et v."},{text:"iii et iv."}],answer:1,explanation:"La connaissance du domaine, l'esprit d'équipe et la pensée critique sont particulièrement importants. Créer la vision produit relève de l'analyste métier, et la planification du travail appartient au test manager ou à toute l'équipe Agile."},
-      {chapter:"Examen officiel — 8",level:"K1",objective:"FL-1.5.2",question:"Comment l'approche équipe intégrée apparaît-elle avec les représentants métier ?",options:[
-        {text:"Ils décident seuls de l'automatisation."},{text:"Les testeurs les aident à définir la stratégie."},{text:"Ils ne font pas partie de l'équipe intégrée."},{text:"Les testeurs les aident à créer des tests d'acceptation."}],answer:3,explanation:"Dans une approche équipe intégrée, les testeurs collaborent avec les représentants métier pour définir des tests d'acceptation appropriés."},
-      {chapter:"Examen officiel — 9",level:"K1",objective:"FL-2.1.2",question:"La règle « à chaque activité SDLC correspond une activité de test » s'applique dans quels modèles ?",options:[
-        {text:"Séquentiel uniquement."},{text:"Itératif uniquement."},{text:"Itératif et incrémental."},{text:"Séquentiel, incrémental et itératif."}],answer:3,explanation:"Cette règle s'applique indépendamment du modèle SDLC."},
-      {chapter:"Examen officiel — 10",level:"K1",objective:"FL-2.1.3",question:"Quelle affirmation décrit le mieux l'ATDD ?",options:[
-        {text:"Les critères d'acceptation utilisent généralement Given/When/Then."},{text:"Les tests sont surtout créés lors des tests de composants."},{text:"Les tests sont créés à partir des critères d'acceptation pour orienter le développement."},{text:"Les tests décrivent le comportement souhaité pour faciliter la compréhension."}],answer:2,explanation:"L'ATDD dérive les tests des critères d'acceptation avant l'implémentation afin d'orienter le développement."},
-      {chapter:"Examen officiel — 11",level:"K2",objective:"FL-2.1.5",question:"Lequel n'est pas un exemple de shift left ?",options:[
-        {text:"Revoir les exigences avant acceptation."},{text:"Écrire un test de composant avant son code."},{text:"Tester tôt l'efficacité des performances."},{text:"Rédiger des scripts avant la gestion de configuration."}],answer:3,explanation:"Les scripts de test doivent être placés sous gestion de configuration ; les créer avant ce processus est incohérent. Les autres options sont des pratiques shift left."},
-      {chapter:"Examen officiel — 12",level:"K2",objective:"FL-2.1.6",question:"Quel argument justifie des rétrospectives à chaque release ?",options:[
-        {text:"Les clients apprécient ces réunions."},{text:"Elles remplacent les retours utilisateurs."},{text:"Les faiblesses identifiées alimentent l'amélioration continue."},{text:"Elles reposent sur les valeurs XP de courage et de respect."}],answer:2,explanation:"Les rétrospectives permettent d'analyser les faiblesses du processus et de mettre en œuvre une amélioration continue."},
-      {chapter:"Examen officiel — 13",level:"K2",objective:"FL-2.2.1",question:"Associez les défaillances aux niveaux de test : besoins métier, communication entre composants, logique de module, règles métier.",options:[
-        {text:"1D, 2B, 3A, 4C"},{text:"1D, 2B, 3C, 4A"},{text:"1B, 2A, 3D, 4C"},{text:"1C, 2B, 3A, 4D"}],answer:0,explanation:"Les besoins métier correspondent aux tests d'acceptation, la communication aux tests d'intégration de composants, la logique aux tests de composants et les règles métier aux tests système."},
-      {chapter:"Examen officiel — 14",level:"K2",objective:"FL-2.2.3",question:"Parmi les cas successifs TC1-TC3, lesquels sont des tests de régression ?",options:[
-        {text:"4,7,8,9"},{text:"5,7"},{text:"4,6,8,9"},{text:"5,6"}],answer:1,explanation:"TC2 réussit dans l'exécution 1, donc le test 5 est une régression. TC1 réussit dans l'exécution 2, donc le test 7 est une régression. Les autres cas suivants les échecs sont des confirmations."},
-      {chapter:"Examen officiel — 15",level:"K2",objective:"FL-3.1.2",question:"Lequel n'est pas un avantage du test statique ?",options:[
-        {text:"La détection à un stade plus avancé rend les défauts moins coûteux."},{text:"Les corrections sont généralement moins coûteuses."},{text:"Il trouve des défauts de code invisibles aux tests dynamiques."},{text:"Il détecte lacunes et incohérences des exigences."}],answer:0,explanation:"C'est l'énoncé inverse : le test statique permet une détection plus précoce, donc moins coûteuse. Les autres options sont des avantages du test statique."},
-      {chapter:"Examen officiel — 16",level:"K1",objective:"FL-3.2.1",question:"Quel est un avantage d'un feedback précoce et fréquent ?",options:[
-        {text:"Améliorer les projets futurs."},{text:"Prioriser les exigences par les risques."},{text:"Mesurer la qualité des changements."},{text:"Éviter les malentendus sur les exigences."}],answer:3,explanation:"Un feedback rapide permet d'éviter les malentendus concernant les exigences."},
-      {chapter:"Examen officiel — 17",level:"K2",objective:"FL-3.2.4",question:"Une revue utilise un scribe, vise la qualité, est dirigée par l'auteur, avec préparation individuelle. Quel type est probable ?",options:[
-        {text:"Revue informelle"},{text:"Relecture technique"},{text:"Revue technique"},{text:"Inspection"}],answer:1,explanation:"La relecture technique peut être dirigée par l'auteur, vise la qualité et utilise une préparation individuelle. Une inspection ne permet pas cela."},
-      {chapter:"Examen officiel — 18",level:"K1",objective:"FL-3.2.5",question:"Quel énoncé n'est pas un facteur de réussite des revues ?",options:[
-        {text:"Accorder suffisamment de temps."},{text:"Diviser les grands produits."},{text:"Éviter les comportements hostiles."},{text:"Reconnaître et apprécier objectivement les défaillances."}],answer:3,explanation:"Les revues trouvent des défauts, pas des défaillances. Les autres énoncés sont des facteurs de réussite."},
-      {chapter:"Examen officiel — 19",level:"K2",objective:"FL-4.1.1",question:"Lequel décrit une technique basée sur l'expérience ?",options:[
-        {text:"Cas dérivés d'une conception détaillée."},{text:"Couverture mesurée sur une structure."},{text:"Technique fondée sur la connaissance du logiciel et du domaine."},{text:"Cas utilisés pour détecter les écarts d'exigences."}],answer:2,explanation:"Les techniques basées sur l'expérience utilisent fortement les connaissances du testeur sur l'application, le domaine et les défauts probables."},
-      {chapter:"Examen officiel — 20",level:"K3",objective:"FL-4.2.1",question:"Un formulaire filtre des étages et trois types de jardin. Seul le rez-de-chaussée accepte un jardin. Combien de cas couvrent chaque partition ?",options:[
-        {text:"3"},{text:"4"},{text:"5"},{text:"6"}],answer:1,explanation:"Deux cas couvrent petit et grand jardin au rez-de-chaussée. Deux cas couvrent premier étage et deuxièmement plus avec sans jardin. Total minimal : 4."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.2",question:"Un système attribue une note finale selon les plages 0-50, 51-60, 61-70, 71-80, 81-90 et 91-100. Les cas TC1=91, TC2=50, TC3=81, TC4=60, TC5=70 et TC6=80 ont été préparés. Quelle couverture des valeurs limites à deux valeurs est atteinte ?",options:[
-        {text:"50 %."},{text:"60 %."},{text:"33,3 %."},{text:"100 %."}],answer:0,explanation:"Il existe 12 valeurs limites : 0, 50, 51, 60, 61, 70, 71, 80, 81, 90, 91 et 100. Les six cas couvrent six de ces valeurs ; la couverture est donc 6/12 = 50 %."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.3",question:"Un magasin de vélos offre une réduction de 20 % aux membres, la supprime en cas de retard et offre un T-Shirt après 15 locations. Quelle règle décrit une situation impossible ?<br><table class=\"w-full border-collapse text-xs\"><tr><th class=\"border p-1\">Conditions</th><th class=\"border p-1\">R1</th><th class=\"border p-1\">R2</th><th class=\"border p-1\">R3</th><th class=\"border p-1\">R4</th><th class=\"border p-1\">R5</th><th class=\"border p-1\">R6</th><th class=\"border p-1\">R7</th><th class=\"border p-1\">R8</th></tr><tr><td class=\"border p-1\">Être membre</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td></tr><tr><td class=\"border p-1\">Date limite non respectée</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td></tr><tr><td class=\"border p-1\">15e location</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td></tr><tr><td class=\"border p-1\">20 % de réduction</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td></tr><tr><td class=\"border p-1\">T-Shirt</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td></tr></table>",options:[
-        {text:"R4"},{text:"R2"},{text:"R6"},{text:"R8"}],answer:3,explanation:"R8 est impossible : il décrit un non-membre qui a dépassé la date limite et qui aurait la 15e location, avec aucune réduction ni T-Shirt attribué aux non-membres. R2, R4 et R6 représentent des situations compatibles avec les règles."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.4",question:"Dans un système démarrant en état INIT et terminant en OFF, les transitions test et error ne peuvent pas être dans le même cas. Quel nombre minimal de cas donne une couverture valide des transitions ?",options:[
-        {text:"4"},{text:"2"},{text:"7"},{text:"3"}],answer:3,explanation:"La réponse est 3 cas. Les transitions test et error ne peuvent pas être combinées dans un même cas, et les deux transitions done ne peuvent pas être réalisées l'une puis l'autre. Exemple : TC1 test/done, TC2 run/error/done, TC3 run/pause/resume/pause/done."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.3.1",question:"Une suite atteint une couverture de 100 % des instructions. Quelle conséquence est exacte ?",options:[
-        {text:"Chaque instruction de décision du code a été évaluée au moins une fois."},{text:"Ajouter des cas garantit une couverture plus élevée."},{text:"Tous les chemins du code ont été exécutés."},{text:"Toutes les combinaisons d'entrée ont été testées."}],answer:0,explanation:"Une couverture des instructions de 100 % signifie que chaque instruction exécutable a été exécutée au moins une fois. Elle ne signifie pas que tous les chemins, toutes les branches ou toutes les valeurs d'entrée ont été testés."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.3.3",question:"Lequel des énoncés suivants n'est pas vrai pour les tests boîte blanche ?",options:[
-        {text:"Toute l'implémentation du logiciel est prise en compte."},{text:"Les métriques de couverture permettent d'ajouter des tests."},{text:"Les techniques boîte blanche peuvent soutenir des tests statiques."},{text:"Les tests boîte blanche identifient les exigences absentement implémentées."}],answer:3,explanation:"Les tests boîte blanche sont basés sur la structure et peuvent ne pas détecter les exigences entièrement absentes de l'implémentation. Les autres énoncés décrivent des forces ou applications exactes des tests boîte blanche."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.4.1",question:"Quel énoncé décrit le mieux l'estimation d'erreurs ?",options:[
-        {text:"Elle utilise la connaissance des défauts passés et des erreurs typiques des développeurs."},{text:"Elle utilise uniquement l'expérience personnelle du testeur en développement."},{text:"Elle consiste à deviner les erreurs d'interaction des utilisateurs."},{text:"Elle exige de reproduire rapidement la tâche de développement."}],answer:0,explanation:"L'estimation d'erreurs repose sur la connaissance du testeur, les défauts passés, les erreurs typiques des développeurs et les défaillances d'applications similaires. Elle n'est pas limitée à l'expérience personnelle du testeur ni à l'utilisabilité."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.4.2",question:"Une livraison est retardée, les exigences complètes sont absentes et des résultats sont demandés rapidement. Quelle technique est la plus adaptée ?",options:[
-        {text:"Test basé sur des checklists."},{text:"Estimation d'erreurs."},{text:"Test exploratoire."},{text:"Test de branche."}],answer:2,explanation:"Le test exploratoire est adapté aux spécifications insuffisantes ou peu nombreuses et aux fortes contraintes de temps. Les checklists peuvent être indisponibles, l'estimation d'erreurs manque d'informations passées fiables et le test de branche n'exploite pas directement la connaissance du domaine."},
-      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.5.2",question:"Quel énoncé décrit le mieux la documentation des critères d'acceptation ?",options:[
-        {text:"Utiliser une rétrospective pour déterminer les besoins."},{text:"Utiliser Given/When/Then pour décrire un exemple de condition de test."},{text:"Utiliser uniquement la communication verbale."},{text:"Documenter les risques dans le plan de test."}],answer:1,explanation:"Given/When/Then est un format orienté scénario couramment utilisé pour documenter les critères d'acceptation. La communication verbale ne suffit pas pour les documenter durablement, les risques ne sont pas des critères d'acceptation et les rétrospectives améliorent le processus."},
-      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.5.3",question:"Dans une User Story d'éditeur, deux critères sont la modification du document et son enregistrement. Quel est le meilleur exemple de test ATDD ?",options:[
-        {text:"Tester l'enregistrement après modification du document."},{text:"Tester la connexion du propriétaire du contenu."},{text:"Tester la programmation de la publication."},{text:"Tester la réattribution du rôle."}],answer:0,explanation:"Ce test couvre deux critères d'acceptation explicites : modifier le contenu puis enregistrer les modifications. Les autres options concernent le propriétaire, une fonctionnalité non prévue ou une réattribution différente."},
-      {chapter:"5 — Gestion",level:"K1",objective:"FL-5.1.2",question:"Comment les testeurs ajoutent-ils de la valeur à la planification des itérations et releases ?",options:[
-        {text:"Ils déterminent la priorité des User Stories."},{text:"Ils ne se concentrent que sur les aspects fonctionnels."},{text:"Ils participent à l'identification et à l'évaluation détaillées des risques des User Stories."},{text:"Ils garantissent automatiquement la qualité grâce aux tests précoces."}],answer:2,explanation:"Les testeurs participent à l'analyse détaillée des risques des User Stories. Les priorités sont définies par les parties prenantes, et les testeurs couvrent aussi les aspects non fonctionnels."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.1.3",question:"Quels sont les deux critères de sortie pour conclure les tests d'un système ?",options:[
-        {text:"L'environnement de test est prêt."},{text:"Le testeur peut se connecter à l'objet de test."},{text:"La densité de défauts estimée est atteinte."},{text:"Les exigences utilisent Given/When/Then."},{text:"Les tests de régression sont automatisés."}],answer:[2,4],explanation:"La densité de défauts estimée est une mesure de complétude et l'automatisation des tests de régression est un critère de complétude. Les autres options sont des préconditions ou critères d'entrée."},
-      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.4",question:"Estimation en trois points : optimiste 2, probable 11, pessimiste 14 personnes-heures. Quelle est l'estimation finale ?",options:[
-        {text:"9 personnes-heures."},{text:"14 personnes-heures."},{text:"11 personnes-heures."},{text:"10 personnes-heures."}],answer:3,explanation:"E = (2 + 4 × 11 + 14) / 6 = 10 personnes-heures."},
-      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.5",question:"Dans une application mobile, TC1 choisit la nourriture, TC2 un restaurant, TC3 obtient une direction, TC4 appelle et TC5 réserve. Quel cas doit être exécuté en troisième ?",options:[
-        {text:"TC3"},{text:"TC5"},{text:"TC2"},{text:"TC1"}],answer:0,explanation:"TC1 puis TC2 satisfont les dépendances. Ensuite TC3, priorité 1, est exécuté avant TC4 et TC5."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.1.7",question:"Associez les catégories aux quadrants Agile : utilisabilité, composants, fonctionnels, fiabilité.",options:[
-        {text:"1C, 2A, 3B, 4D"},{text:"1D, 2A, 3C, 4B"},{text:"1C, 2B, 3D, 4A"},{text:"1D, 2B, 3C, 4A"}],answer:0,explanation:"Utilisabilité = Q3, composants = Q1, fonctionnels = Q2, fiabilité = Q4."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.2.4",question:"Un risque de temps de réponse long est atténué par des tests de performance indépendants et des tests alpha/bêta. Quelle réponse au risque est proposée ?",options:[
-        {text:"Acceptation."},{text:"Plan de contingence."},{text:"Atténuation du risque."},{text:"Transfert du risque."}],answer:2,explanation:"Ces actions de test sont des mesures d'atténuation visant à réduire le niveau de risque."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.3.3",question:"Quel produit permet de montrer le travail accompli et le travail restant pendant une itération Agile ?",options:[
-        {text:"Critères d'acceptation."},{text:"Rapport de défaut."},{text:"Rapport de complétude."},{text:"Burndown chart."}],answer:3,explanation:"Le burndown chart représente graphiquement le travail restant en fonction du temps."},
-      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.4.1",question:"Quel processus permet de créer une nouvelle version d'un script de test automatisé dans le référentiel ?",options:[
-        {text:"Gestion de la traçabilité."},{text:"Tests de maintenance."},{text:"Gestion de la configuration."},{text:"Ingénierie des exigences."}],answer:2,explanation:"La gestion de la configuration identifie, contrôle les versions et suit les éléments de test."},
-      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.5.1",question:"Un rapport indique que l'application se bloque après une saisie spéciale. Quelles informations critiques manquent ?",options:[
-        {text:"Résultat attendu et résultat réel."},{text:"Référence et statut."},{text:"Environnement de test et élément de test."},{text:"Priorité et sévérité."}],answer:2,explanation:"Le rapport ne précise pas l'environnement, ni l'application exacte et sa version affectée. Ces informations sont nécessaires pour reproduire et diagnostiquer l'anomalie."},
-      {chapter:"6 — Outils",level:"K2",objective:"FL-6.1.1",question:"À quelle activité un outil de préparation des données apporte-t-il son soutien ?",options:[
-        {text:"Surveillance et contrôle."},{text:"Analyse et conception."},{text:"Implémentation des tests."},{text:"Clôture des tests."}],answer:2,explanation:"Préparer les données fait partie de l'implémentation des tests, qui crée ou acquiert le testware nécessaire à l'exécution."},
-      {chapter:"6 — Outils",level:"K1",objective:"FL-6.2.1",question:"Quel énoncé décrit un risque potentiel de l'automatisation ?",options:[
-        {text:"Introduction de régressions inconnues en production."},{text:"Efforts de maintenance sous-estimés."},{text:"Fiabilité insuffisante des outils de test."},{text:"Réduction du temps des tests manuels."}],answer:1,explanation:"Une mauvaise allocation des efforts de maintenance des logiciels de test est un risque explicite. La réduction des tests manuels est un avantage."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.1.2",question:"Vous devez analyser et corriger les causes de défaillances d'un nouveau système. Quelle activité exercez-vous ?",options:[
-        {text:"Débogage."},{text:"Test logiciel."},{text:"Élicitation des exigences."},{text:"Gestion des défauts."}],answer:0,explanation:"Le débogage consiste à trouver, analyser et supprimer les causes des défaillances. Le test ne résout pas directement les causes."},
-      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-1.2.2",question:"Le service de test est appelé service d'assurance qualité. Quelle affirmation est correcte ?",options:[
-        {text:"Les termes sont identiques."},{text:"Les activités sont identiques."},{text:"Le test comprend toutes les activités qualité."},{text:"Les tests détectent les défauts tandis que l'assurance qualité améliore les processus."}],answer:3,explanation:"Le test est orienté produit et détection des défauts ; l'assurance qualité est préventive et orientée processus."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.2.3",question:"Une borne supérieure mal codée est-elle une cause racine, une défaillance, une erreur ou un défaut ?",options:[
-        {text:"Cause racine."},{text:"Défaillance."},{text:"Erreur."},{text:"Défaut."}],answer:3,explanation:"Le problème dans le code est un défaut. L'acceptation d'une valeur invalide est une défaillance ; l'erreur est le raisonnement erroné ; la cause racine est la distraction."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.4.3",question:"Une charte de test explore une page d'inscription avec des données invalides. Quelle activité produit ce testware ?",options:[
-        {text:"Planification."},{text:"Pilotage."},{text:"Analyse."},{text:"Conception des tests."}],answer:3,explanation:"Une charte de test est un produit de la conception des tests."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.4.4",question:"Quel exemple illustre le mieux la traçabilité ?",options:[
-        {text:"L'analyse d'impact informe sur l'exhaustivité."},{text:"La traçabilité donne le risque résiduel."},{text:"L'analyse d'impact sélectionne les cas de régression."},{text:"La traçabilité sélectionne les données de test."}],answer:2,explanation:"L'analyse d'impact aide à sélectionner les bons cas de test pour les régressions."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.5.3",question:"Quel énoncé décrit le mieux un avantage de l'indépendance ?",options:[
-        {text:"Attribuer toute la qualité à l'équipe indépendante."},{text:"Les équipes externes ignorent les délais."},{text:"Éliminer toute communication avec les développeurs."},{text:"Remettre en question les hypothèses liées aux spécifications ambiguës."}],answer:3,explanation:"Un testeur indépendant peut vérifier et remettre en question les hypothèses des développeurs."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.1.1",question:"Dans un modèle séquentiel, lesquelles sont réalisables tôt dans le SDLC ?",options:[
-        {text:"Tests dynamiques."},{text:"Tests statiques."},{text:"Planification des tests."},{text:"Tests d'acceptation."},{text:"Tests de maintenance."}],answer:[1,2],explanation:"Les revues précoces et la planification peuvent être réalisées tôt dans un SDLC séquentiel."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.1.4",question:"Lesquels sont des avantages DevOps ?",options:[
-        {text:"Lancement plus rapide."},{text:"Plus de tests manuels."},{text:"Logiciel exécutable disponible."},{text:"Moins de tests de régression."},{text:"Automatisation peu coûteuse."}],answer:[0,2],explanation:"DevOps accélère la livraison et améliore la disponibilité du logiciel exécutable. Les autres affirmations sont fausses."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.2.2",question:"Une exigence impose qu'une commande soit traitée en moins de 10 secondes dans 95 % des cas. Quel test est effectué ?",options:[
-        {text:"Fonctionnel."},{text:"Non fonctionnel de performance."},{text:"Fonctionnel via l'interface."},{text:"Structurel."}],answer:1,explanation:"Il s'agit d'une caractéristique non fonctionnelle de performance."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.3.1",question:"Lors du retrait d'un système, quand tester la migration des données ?",options:[
-        {text:"Tests de maintenance."},{text:"Tests de régression."},{text:"Tests de composants."},{text:"Tests d'intégration."}],answer:0,explanation:"La migration de données lors de la mise hors service relève des tests de maintenance."},
-      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-3.1.1",question:"Quels produits d'activités peuvent être examinés ?",options:[
-        {text:"i et iv."},{text:"i, ii, iii et iv."},{text:"i, ii, iii et v."},{text:"iii, iv et v."}],answer:2,explanation:"Les exigences, le calendrier, le budget et les User Stories peuvent être examinés. Le code exécutable tiers peut ne pas être disponible."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-3.1.3",question:"Vrai pour les tests statiques : i. comportement externe, ii. norme de codage, iii. défaillances à l'exécution, iv. défauts précoces, v. couverture sécurité.",options:[
-        {text:"i, iv, v."},{text:"i, iii, iv."},{text:"ii, iii."},{text:"ii, iv, v."}],answer:3,explanation:"Les écarts de normes, les défauts précoces et les lacunes de couverture sont adaptés aux tests statiques."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-3.2.2",question:"Quelle affirmation concernant une revue formelle est vraie ?",options:[
-        {text:"Certaines revues n'ont qu'un rôle."},{text:"Le processus comporte plusieurs activités."},{text:"Les documents sont distribués pendant la réunion."},{text:"Les défauts ne sont pas signalés."}],answer:1,explanation:"Une revue formelle suit plusieurs activités structurées."},
-      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-3.2.3",question:"Quelle tâche le management assume-t-il lors d'une revue formelle ?",options:[
-        {text:"Responsabilité globale."},{text:"Décider ce qui doit être revu."},{text:"Diriger la réunion."},{text:"Enregistrer les décisions."}],answer:1,explanation:"Le manager décide du périmètre et fournit les ressources."},
-      {chapter:"Annexe — Supplémentaires",level:"K3",objective:"FL-4.2.2",question:"Pour T entre 11 et 13, avec une analyse à trois valeurs autour de 11,12,13, quel ensemble minimal teste 100 % ?",options:[
-        {text:"11,12,13."},{text:"10,12,14."},{text:"10,11,12,13,14."},{text:"10,11,13,14."}],answer:2,explanation:"Les valeurs limites 11,12,13 nécessitent leurs voisins, soit l'ensemble minimal 10 à 14."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-4.3.2",question:"Quelle affirmation sur les branches est correcte ?",options:[
-        {text:"Une couverture branche est possible sans cas."},{text:"Les branches inconditionnelles suffisent."},{text:"100 % instructions implique 100 % branches."},{text:"100 % branches couvre tous les résultats de décision."}],answer:3,explanation:"Une couverture de 100 % des branches couvre tous les résultats des décisions."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-4.4.3",question:"Une application bancaire est évaluée selon une liste générale des meilleures pratiques d'utilisabilité. Quelle technique est utilisée ?",options:[
-        {text:"Boîte noire."},{text:"Exploratoire."},{text:"Basée sur une checklist."},{text:"Estimation d'erreurs."}],answer:2,explanation:"La liste des conditions de test à vérifier systématiquement constitue une checklist."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-4.5.1",question:"Quelle approche collaborative décrit le mieux la rédaction des User Stories ?",options:[
-        {text:"Créées par les testeurs et acceptées par les métier."},{text:"Créées par les représentants métier, développeurs et testeurs."},{text:"Créées par les métier puis vérifiées."},{text:"Créées selon INVEST."}],answer:1,explanation:"Toutes les parties prenantes créent les User Stories en collaboration."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.1.1",question:"Une partie du plan exige des tests de composants, 100 % de couverture des branches pour les composants critiques. À quelle partie appartient-elle ?",options:[
-        {text:"Communication."},{text:"Registre des risques."},{text:"Contexte."},{text:"Approche de test."}],answer:3,explanation:"Niveaux de test et critères de couverture appartiennent à l'approche de test."},
-      {chapter:"Annexe — Supplémentaires",level:"K3",objective:"FL-5.1.4",question:"Après deux tours sans consensus, le troisième tour produit majoritairement 13. Quelle prochaine étape est la meilleure ?",options:[
-        {text:"Le Product Owner décide."},{text:"Accepter 13."},{text:"Le consensus est atteint."},{text:"Retirer la fonctionnalité."}],answer:1,explanation:"Avec une faible variation et l'accord des règles locales, on peut accepter la valeur ayant le plus de votes."},
-      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-5.1.6",question:"Quelle affirmation sur la pyramide de tests est vraie ?",options:[
-        {text:"Beaucoup plus de tests aux niveaux inférieurs."},{text:"Chaque test inférieur couvre une grande fonctionnalité."},{text:"Elle distribue les types de test sur le SDLC."},{text:"Elle n'impacte pas l'automatisation."}],answer:0,explanation:"La pyramide met l'accent sur un volume élevé de petits tests aux niveaux inférieurs."},
-      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-5.2.1",question:"Un risque a un impact très élevé, mais sa probabilité est inconnue. Que peut-on dire ?",options:[
-        {text:"Probabilité très élevée."},{text:"Probabilité très faible."},{text:"Aucune conclusion : les deux facteurs sont indépendants."},{text:"La probabilité n'est pas nécessaire."}],answer:2,explanation:"L'impact ne permet pas d'inférer la probabilité."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.2.2",question:"La liste contient transfert de testeurs, normes de sécurité, temps de réponse, attentes métier erronées et problèmes d'accessibilité. Quels sont les risques projet ?",options:[
-        {text:"i, iv."},{text:"iv, v."},{text:"i, iii."},{text:"ii, v."}],answer:0,explanation:"Le transfert de testeurs est un risque humain projet ; les attentes erronées sont un risque projet. Les autres sont des risques produit."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.2.3",question:"Quel exemple illustre l'influence de l'analyse des risques produit sur les tests ?",options:[
-        {text:"Surveiller les risques."},{text:"Décision architecturale open-source."},{text:"Calcul du risque résiduel."},{text:"Tests détaillés de performance dès le début."}],answer:3,explanation:"Un niveau élevé de risque performance déclenche une plus grande exhaustivité et des tests détaillés précoces."},
-      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-5.3.1",question:"Quelles sont les deux mesures courantes de qualité de l'objet de test ?",options:[
-        {text:"Nombre de défauts constatés."},{text:"Effort/conception."},{text:"Procédures exécutées."},{text:"Densité de défauts."},{text:"Temps de réparation."}],answer:[0,3],explanation:"Le nombre de défauts et la densité des défauts sont liés à la qualité du produit."},
-      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.3.2",question:"Quelle information est la moins utile aux représentants métier dans un rapport d'avancement ?",options:[
-        {text:"Obstacles."},{text:"Couverture des branches."},{text:"Progression."},{text:"Nouveaux risques."}],answer:1,explanation:"La couverture des branches est une métrique technique peu utile aux représentants métier."}
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.3.6",
+        question: "Une équipe teste un logiciel de commande de soins hospitaliers et un jeu mobile. Quel principe explique le mieux pourquoi les approches et l'intensité des tests peuvent différer ?",
+        options: [
+          { text: "Le test dépend du contexte.", reason: "Les tests sont adaptés au contexte, notamment au produit, aux risques et aux objectifs." },
+          { text: "Les tests montrent l'absence de défauts.", reason: "Les tests ne peuvent pas prouver l'absence de tous les défauts." },
+          { text: "Les défauts se regroupent toujours dans le même composant.", reason: "Le regroupement des défauts est un principe distinct et n'explique pas l'adaptation au contexte." },
+          { text: "Le test exhaustif est réalisable pour chaque produit.", reason: "Le test exhaustif est généralement impossible." }
+        ], answer: 0,
+        explanation: "Le test dépend du contexte : il n'existe pas une approche universelle. Les méthodes, niveaux et types de test sont adaptés au contexte, aux risques, aux objectifs et aux contraintes du produit. (Chapitre 1.3)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.1.5",
+        question: "L'équipe reçoit des critères d'acceptation ambigus avant le développement d'une fonctionnalité. Quelle action illustre le mieux le shift left ?",
+        options: [
+          { text: "Faire examiner les critères tôt afin de détecter les ambiguïtés avant l'implémentation.", reason: "Le shift left place les activités de test et de revue plus tôt dans le cycle de vie." },
+          { text: "Attendre les tests d'acceptation après la livraison pour clarifier les critères.", reason: "Cette approche reporte la détection et ne met pas en œuvre le shift left." },
+          { text: "Supprimer les critères et tester uniquement l'interface graphique.", reason: "Cela retire une base importante pour la conception des tests." },
+          { text: "Exécuter des tests de performance avant d'avoir défini le comportement attendu.", reason: "Les tests ne peuvent pas être correctement conçus sans exigences ou critères suffisamment compréhensibles." }
+        ], answer: 0,
+        explanation: "Le shift left consiste à commencer les activités de test plus tôt. Une revue précoce des critères d'acceptation peut révéler des ambiguïtés ou des omissions avant qu'elles ne se propagent aux activités ultérieures. (Chapitre 2.1.5)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.3",
+        question: "Dans une revue, qui assume la responsabilité générale du processus et organise notamment la date et le lieu ?",
+        options: [
+          { text: "Le responsable de la revue.", reason: "Ce rôle est responsable de la revue et organise son déroulement." },
+          { text: "L'auteur.", reason: "L'auteur crée le produit de travail examiné et peut répondre aux questions, mais n'assume pas cette responsabilité générale." },
+          { text: "Le scribe.", reason: "Le scribe consigne les informations et anomalies de la revue." },
+          { text: "Le réviseur.", reason: "Le réviseur examine le produit de travail et identifie les anomalies potentielles." }
+        ], answer: 0,
+        explanation: "Le responsable de la revue assume la responsabilité générale de la revue et organise notamment le choix des participants, la date et le lieu. (Chapitre 3.2.3)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K3", objective: "FL-4.2.1",
+        question: "Un champ accepte les entiers de 1 à 100 inclus. Les valeurs inférieures à 1 et supérieures à 100 sont chacune une partition invalide distincte. Avec la couverture complète des partitions d'équivalence, combien de valeurs de test au minimum faut-il choisir ?",
+        options: [
+          { text: "3 : une valeur dans chacune des trois partitions.", reason: "Il y a une partition valide et deux partitions invalides ; une valeur représentative par partition suffit pour cette couverture." },
+          { text: "1 : une valeur dans la partition valide suffit.", reason: "Les deux partitions invalides ne seraient pas couvertes." },
+          { text: "2 : une valeur valide et une valeur invalide.", reason: "Les deux partitions invalides sont distinctes et doivent toutes deux être couvertes." },
+          { text: "100 : chaque valeur valide doit être testée.", reason: "La technique utilise une valeur représentative par partition, pas toutes les valeurs de la plage." }
+        ], answer: 0,
+        explanation: "Les partitions sont : valeurs inférieures à 1 (invalide), de 1 à 100 inclus (valide) et supérieures à 100 (invalide). La couverture complète des partitions exige au moins une valeur de chaque partition, soit trois valeurs. (Chapitre 4.2.1)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K3", objective: "FL-4.2.2",
+        question: "Une règle accepte les entiers de 10 à 20 inclus. En utilisant l'analyse des valeurs limites à trois valeurs pour les deux limites, quel ensemble est approprié ?",
+        options: [
+          { text: "9, 10, 11, 19, 20 et 21.", reason: "Chaque limite est vérifiée avec sa valeur immédiatement inférieure, la limite et sa valeur immédiatement supérieure." },
+          { text: "10 et 20 uniquement.", reason: "Les valeurs adjacentes aux limites ne sont pas couvertes." },
+          { text: "9, 11, 19 et 21 uniquement.", reason: "Les valeurs limites elles-mêmes ne sont pas testées." },
+          { text: "1, 10, 15, 20 et 30.", reason: "Les valeurs 1 et 30 ne sont pas les voisines immédiates des limites." }
+        ], answer: 0,
+        explanation: "Pour une limite à trois valeurs, on choisit la limite et ses deux valeurs adjacentes. Autour de la limite inférieure 10 : 9, 10, 11 ; autour de la limite supérieure 20 : 19, 20, 21. (Chapitre 4.2.2)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.3.2",
+        question: "Une suite de tests atteint 100 % de couverture des branches. Quelle conclusion est valide concernant la couverture des instructions ?",
+        options: [
+          { text: "Elle atteint également 100 % de couverture des instructions.", reason: "La couverture des branches à 100 % implique la couverture des instructions à 100 %." },
+          { text: "Elle n'atteint pas nécessairement 100 % de couverture des instructions.", reason: "C'est l'implication inverse qui est fausse : la couverture des instructions ne garantit pas celle des branches." },
+          { text: "Elle prouve l'absence de défauts dans le code.", reason: "La couverture ne prouve pas l'absence de défauts." },
+          { text: "Elle prouve que tous les chemins possibles ont été exécutés.", reason: "La couverture des branches ne garantit pas la couverture de tous les chemins." }
+        ], answer: 0,
+        explanation: "La couverture des branches à 100 % implique une couverture des instructions à 100 %, car chaque branche exécutée entraîne l'exécution des instructions correspondantes. L'inverse n'est pas garanti. Ces mesures n'impliquent pas l'absence de défauts. (Chapitre 4.3.2)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K3", objective: "FL-5.1.5",
+        question: "Un test de priorité élevée ne peut être exécuté qu'après un test de priorité faible qui prépare les données nécessaires. Quel ordre d'exécution convient ?",
+        options: [
+          { text: "Exécuter d'abord le test prérequis, puis le test de priorité élevée.", reason: "Les dépendances entre tests doivent être prises en compte lors de la priorisation." },
+          { text: "Exécuter toujours le test de priorité élevée en premier.", reason: "Il ne peut pas fonctionner correctement sans le test prérequis." },
+          { text: "Ignorer le test prérequis puisqu'il est de faible priorité.", reason: "Cela rendrait le test dépendant impossible ou invalide." },
+          { text: "Exécuter les deux tests simultanément.", reason: "L'ordre imposé par la dépendance doit être respecté." }
+        ], answer: 0,
+        explanation: "La priorisation tient compte de la priorité, mais aussi des dépendances entre cas de test. Lorsqu'un test dépend d'un autre, le test prérequis doit être exécuté en premier, même s'il est moins prioritaire. (Chapitre 5.1.5)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.2.2",
+        question: "Une panne du serveur de test retarde le projet ; une erreur de calcul du système entraîne des factures incorrectes pour les utilisateurs. Quel classement des risques est correct ?",
+        options: [
+          { text: "La panne du serveur est un risque projet ; les factures incorrectes relèvent d'un risque produit.", reason: "Le premier menace l'avancement du projet ; le second concerne la qualité et les conséquences du produit." },
+          { text: "Les deux sont des risques projet, car ils surviennent pendant le projet.", reason: "Le classement dépend de ce qui est menacé : le projet ou la qualité du produit." },
+          { text: "Les deux sont des risques produit, car ils concernent un système informatique.", reason: "Le retard dû aux ressources de test menace la conduite du projet." },
+          { text: "La panne du serveur est un risque produit ; les factures incorrectes sont un risque projet.", reason: "Cette réponse inverse les conséquences sur le projet et sur le produit." }
+        ], answer: 0,
+        explanation: "Un risque projet concerne des facteurs liés à la conduite du projet, tels que les ressources ou l'environnement de test. Un risque produit concerne les caractéristiques de qualité du produit et ses défaillances potentielles, comme un calcul erroné produisant des factures incorrectes. (Chapitre 5.2.2)"
+      },
+      {
+        chapter: "6 — Outils de test", level: "K2", objective: "FL-6.2.1",
+        question: "Une organisation achète un outil d'automatisation en pensant qu'il concevra et maintiendra seul tous les tests. Quel risque lié à l'automatisation est surtout illustré ?",
+        options: [
+          { text: "Des attentes irréalistes concernant l'outil et les bénéfices de l'automatisation.", reason: "Un outil ne supprime pas le besoin de concevoir, maintenir et évaluer les tests." },
+          { text: "Une amélioration automatique de la qualité du produit.", reason: "L'achat d'un outil ne garantit pas la qualité du produit." },
+          { text: "La disparition de tout effort de maintenance.", reason: "Les tests automatisés et l'outil nécessitent eux-mêmes une maintenance." },
+          { text: "L'impossibilité d'obtenir des résultats cohérents.", reason: "La cohérence accrue peut être un bénéfice ; ce n'est pas le risque décrit." }
+        ], answer: 0,
+        explanation: "Parmi les risques de l'automatisation figurent des attentes irréalistes quant aux capacités de l'outil et aux bénéfices attendus. L'automatisation ne remplace ni la conception des tests ni leur maintenance. (Chapitre 6.2.1)"
+      },
+      {
+        chapter: "6 — Outils de test", level: "K2", objective: "FL-6.1.1",
+        question: "Une équipe veut centraliser les cas de test, suivre leur exécution et relier les résultats aux exigences. Quelle catégorie d'outil répond le mieux à ce besoin ?",
+        options: [
+          { text: "Un outil de gestion des tests.", reason: "Les outils de gestion des tests soutiennent la gestion des cas, des exécutions et des informations de test." },
+          { text: "Un outil d'analyse statique.", reason: "Il analyse les produits de travail sans les exécuter, mais ne constitue pas le référentiel de gestion décrit." },
+          { text: "Un outil de test de performance.", reason: "Il mesure le comportement sous charge, pas le suivi général des tests et de leur traçabilité." },
+          { text: "Un outil de débogage.", reason: "Il aide à diagnostiquer et corriger les défauts, pas à gérer le cycle de vie des cas de test." }
+        ], answer: 0,
+        explanation: "Les outils de gestion des tests apportent un soutien à la gestion des tests et des produits de test, notamment les cas, les exécutions et leur traçabilité vers d'autres éléments comme les exigences. (Chapitre 6.1.1)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.1.1",
+        question: "Une campagne de test n'a révélé aucune défaillance. Le responsable doit néanmoins décider si la version peut être livrée. Quel objectif du test est particulièrement utile pour cette décision ?",
+        options: [
+          { text: "Fournir aux parties prenantes des informations sur la qualité et les risques résiduels.", reason: "Les tests fournissent des informations qui aident les parties prenantes à prendre des décisions éclairées." },
+          { text: "Prouver que le logiciel ne contient aucun défaut.", reason: "Les tests ne peuvent pas prouver l'absence de tous les défauts." },
+          { text: "Remplacer la décision des parties prenantes par celle du testeur.", reason: "Le testeur fournit des informations ; la décision de livraison reste une décision de gestion." },
+          { text: "Garantir que chaque scénario possible a été exécuté.", reason: "Le test exhaustif est généralement impossible." }
+        ], answer: 0,
+        explanation: "Le test fournit aux parties prenantes des informations sur la qualité et les risques du produit afin de permettre des décisions éclairées, notamment une décision de livraison. L'absence de défaillance observée ne prouve pas l'absence de défauts. (Chapitre 1.1.1)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.1.2",
+        question: "Un test révèle une défaillance liée à un calcul incorrect. Quelle activité relève du débogage plutôt que du test ?",
+        options: [
+          { text: "Rechercher la cause du défaut et modifier le code pour la corriger.", reason: "Le débogage localise la cause de la défaillance et corrige le défaut." },
+          { text: "Rejouer le test avec les mêmes entrées et comparer le résultat attendu au résultat obtenu.", reason: "Cela relève de l'exécution et de l'évaluation d'un test." },
+          { text: "Concevoir un test qui reproduit la défaillance.", reason: "La conception et l'exécution du test servent à révéler le problème ; elles ne constituent pas le débogage." },
+          { text: "Enregistrer les résultats et signaler l'anomalie.", reason: "La consignation et le signalement font partie des activités de test." }
+        ], answer: 0,
+        explanation: "Le test peut révéler une défaillance et produire un rapport. Le débogage est l'activité de développement qui consiste à trouver la cause de cette défaillance, analyser le défaut et le corriger. Un test de confirmation peut ensuite vérifier la correction. (Chapitre 1.1.2)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.2.1",
+        question: "Une équipe commence les revues des exigences et les tests tôt dans le projet. Quel bénéfice est le plus directement attendu ?",
+        options: [
+          { text: "Détecter plus tôt des défauts et réduire le coût de leur correction.", reason: "Les défauts détectés tôt évitent de se propager aux activités suivantes, où leur correction est souvent plus coûteuse." },
+          { text: "Supprimer le besoin de tests aux niveaux suivants.", reason: "Le test précoce complète les autres niveaux et activités de test, il ne les remplace pas." },
+          { text: "Garantir que les utilisateurs accepteront le produit.", reason: "La détection précoce n'assure pas à elle seule l'acceptation du produit." },
+          { text: "Éliminer tous les risques liés au projet.", reason: "Les tests peuvent contribuer à réduire les risques, mais ne peuvent pas tous les éliminer." }
+        ], answer: 0,
+        explanation: "Commencer les tests tôt permet de détecter les défauts avant qu'ils ne se propagent. Leur correction est généralement moins coûteuse que lorsqu'ils sont découverts plus tard dans le cycle de vie. (Chapitre 1.2.1)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.2.2",
+        question: "Une équipe améliore son processus de développement grâce à des rétrospectives, tandis que des testeurs évaluent les produits de travail. Quelle distinction décrit correctement ces activités ?",
+        options: [
+          { text: "L'assurance qualité est orientée processus ; le test est une forme de contrôle qualité orientée produit.", reason: "L'assurance qualité vise la confiance dans les processus, tandis que le test évalue les produits de travail." },
+          { text: "Le test est orienté processus ; l'assurance qualité vérifie uniquement le code final.", reason: "Cette proposition inverse l'orientation habituelle de ces activités." },
+          { text: "L'assurance qualité et le test sont des activités identiques.", reason: "Le test contribue au contrôle qualité, mais assurance qualité et test ont des objectifs distincts." },
+          { text: "Seuls les testeurs peuvent contribuer à l'assurance qualité.", reason: "La qualité est une responsabilité de tous les membres de l'équipe." }
+        ], answer: 0,
+        explanation: "L'assurance qualité est orientée processus et vise à instaurer la confiance dans le respect et l'adéquation des processus. Le test est une forme de contrôle qualité orientée produit, qui évalue les produits de travail. La qualité est une responsabilité collective. (Chapitre 1.2.2)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.2.3",
+        question: "Un développeur saisit par erreur une mauvaise constante dans le code. Cette erreur provoque un résultat incorrect lorsque le logiciel est exécuté. Quelle chaîne de concepts est correcte ?",
+        options: [
+          { text: "Erreur humaine, défaut dans le code, puis défaillance à l'exécution.", reason: "Une erreur humaine peut introduire un défaut qui, lorsqu'il est exécuté, peut provoquer une défaillance." },
+          { text: "Défaillance, puis erreur humaine, puis défaut.", reason: "L'erreur humaine peut précéder la création du défaut ; la défaillance survient lors de l'exécution." },
+          { text: "Défaut, puis cause racine, puis erreur humaine.", reason: "La cause racine explique pourquoi l'erreur ou le défaut s'est produit ; ce n'est pas une étape de cette chaîne." },
+          { text: "Erreur humaine et défaillance sont synonymes.", reason: "L'erreur est une action humaine incorrecte ; la défaillance est un comportement incorrect observé à l'exécution." }
+        ], answer: 0,
+        explanation: "Une erreur humaine peut entraîner un défaut dans un produit de travail. Lorsqu'un défaut est exécuté, il peut provoquer une défaillance. La cause racine est la cause fondamentale de l'apparition du problème. (Chapitre 1.2.3)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.3.1",
+        question: "Après une série de tests sans défaillance observée, quelle conclusion est conforme au principe selon lequel les tests montrent la présence de défauts ?",
+        options: [
+          { text: "Aucune défaillance n'a été observée dans les conditions testées ; des défauts peuvent néanmoins subsister.", reason: "Les tests peuvent révéler la présence de défauts, mais ne prouvent pas leur absence." },
+          { text: "Le logiciel ne contient aucun défaut.", reason: "L'absence de défauts ne peut pas être prouvée par les tests." },
+          { text: "Le produit est nécessairement adapté à tous les utilisateurs.", reason: "La qualité et l'aptitude à l'emploi ne se déduisent pas de la seule absence de défaillance observée." },
+          { text: "Il n'est plus nécessaire de réaliser de tests.", reason: "La décision de poursuivre les tests dépend des objectifs, des risques et des critères définis." }
+        ], answer: 0,
+        explanation: "Les tests peuvent montrer la présence de défauts, mais ne peuvent pas prouver qu'il n'en existe aucun. Lorsque les tests ne révèlent pas de défaillance, cela signifie seulement qu'aucune n'a été observée dans les conditions testées. (Principe 1 ; chapitre 1.3)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.3.2",
+        question: "Un formulaire accepte plusieurs champs numériques et textuels. L'équipe ne peut pas tester toutes les combinaisons de valeurs. Quelle décision est la plus appropriée ?",
+        options: [
+          { text: "Sélectionner des tests selon les risques, les objectifs et des techniques de conception adaptées.", reason: "Le test exhaustif étant généralement impossible, les tests sont sélectionnés et priorisés selon des critères pertinents." },
+          { text: "Tester uniquement le premier exemple fourni par le développeur.", reason: "Un seul exemple arbitraire ne fournit pas une couverture raisonnée des risques et conditions." },
+          { text: "Reporter les tests jusqu'à ce que toutes les combinaisons puissent être exécutées.", reason: "Le nombre de combinaisons rend généralement le test exhaustif irréalisable." },
+          { text: "Déclarer le formulaire exempt de défauts après un test nominal.", reason: "Un test nominal ne démontre ni l'absence de défauts ni une couverture suffisante." }
+        ], answer: 0,
+        explanation: "Le test exhaustif est généralement impossible, sauf dans des cas triviaux. Il faut donc sélectionner et prioriser les tests selon les risques, les objectifs et les techniques de test appropriées. (Principe 2 ; chapitre 1.3)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.3.4",
+        question: "Les données historiques montrent que la plupart des défauts se trouvent dans quelques composants complexes. Comment l'équipe devrait-elle utiliser cette information ?",
+        options: [
+          { text: "Concentrer davantage les tests sur ces composants, tout en conservant une couverture adaptée ailleurs.", reason: "Le regroupement des défauts permet d'orienter l'effort de test vers les zones les plus susceptibles de contenir des défauts." },
+          { text: "Arrêter les tests des autres composants, puisqu'ils ne peuvent pas contenir de défauts.", reason: "Le regroupement ne signifie pas que les autres composants sont exempts de défauts." },
+          { text: "Répartir exactement le même effort de test sur chaque composant, quels que soient les risques.", reason: "Cette stratégie ignore les informations utiles sur la concentration des défauts et les risques." },
+          { text: "Conclure que la complexité est toujours la cause racine de chaque défaut.", reason: "Une corrélation historique ne prouve pas la cause racine de chaque défaut." }
+        ], answer: 0,
+        explanation: "Le principe du regroupement des défauts indique qu'un petit nombre de modules contient souvent la majorité des défauts ou des défaillances observés. Cette information peut guider l'effort de test, sans garantir que les autres zones sont exemptes de défauts. (Principe 4 ; chapitre 1.3)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.3.5",
+        question: "Une suite de tests automatisés identique est exécutée à chaque version, mais détecte de moins en moins de nouveaux défauts. Quelle action répond le mieux au paradoxe du pesticide ?",
+        options: [
+          { text: "Réviser les tests existants et en créer de nouveaux pour explorer d'autres défauts potentiels.", reason: "Répéter les mêmes tests peut les rendre moins efficaces pour trouver de nouveaux défauts ; il faut les renouveler." },
+          { text: "Continuer indéfiniment sans modifier les tests, puisque leur automatisation garantit leur efficacité.", reason: "L'automatisation ne prévient pas la baisse d'efficacité d'une suite inchangée." },
+          { text: "Supprimer tous les tests qui n'ont pas échoué récemment.", reason: "Un test qui ne révèle pas de défaut dans une exécution peut rester utile pour la couverture ou la régression." },
+          { text: "Remplacer les tests par une vérification unique de la version en production.", reason: "Cela supprime des activités de test utiles au lieu de renouveler la suite." }
+        ], answer: 0,
+        explanation: "Le paradoxe du pesticide indique que les mêmes tests répétés peuvent perdre leur efficacité à détecter de nouveaux défauts. Il faut revoir et modifier les tests existants et en concevoir de nouveaux. (Principe 5 ; chapitre 1.3)"
+      },
+      {
+        chapter: "1 — Fondamentaux", level: "K2", objective: "FL-1.3.7",
+        question: "Un système respecte toutes les exigences écrites, mais les utilisateurs ne peuvent pas accomplir leur tâche principale avec fluidité. Quel principe explique le mieux pourquoi le produit peut malgré tout échouer ?",
+        options: [
+          { text: "L'illusion de l'absence d'erreurs : respecter les exigences ne garantit pas que le produit réponde aux besoins des utilisateurs.", reason: "Un produit peut être conforme aux spécifications tout en étant inadapté aux besoins réels." },
+          { text: "Le test exhaustif est impossible.", reason: "Ce principe concerne l'impossibilité de tester toutes les combinaisons, pas l'écart entre exigences et besoins." },
+          { text: "Les défauts se regroupent dans quelques composants.", reason: "Le regroupement des défauts n'explique pas l'inadéquation aux besoins des utilisateurs." },
+          { text: "Le test dépend du contexte.", reason: "Ce principe adapte l'approche de test au contexte, mais ne décrit pas directement l'échec d'un produit conforme mais inadapté." }
+        ], answer: 0,
+        explanation: "L'illusion de l'absence d'erreurs rappelle qu'un système peut être conforme aux exigences et ne présenter que peu de défauts, tout en échouant à satisfaire les besoins et attentes des utilisateurs. (Principe 7 ; chapitre 1.3)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.1.1",
+        question: "Dans un projet utilisant le modèle en V, l'équipe prévoit de concevoir les tests d'acceptation pendant l'élaboration des exigences métier. Quelle affirmation décrit le mieux cette décision ?",
+        options: [
+          { text: "Elle associe les activités de test aux activités de développement correspondantes et permet un test précoce.", reason: "Dans le modèle en V, les activités de test sont liées aux activités de développement et leur préparation peut commencer tôt." },
+          { text: "Elle est incorrecte, car les tests d'acceptation ne peuvent être conçus qu'après le codage.", reason: "La conception des tests peut débuter avant l'exécution et avant la fin du développement." },
+          { text: "Elle transforme les tests d'acceptation en tests de composants.", reason: "Le moment de conception ne change pas le niveau de test visé." },
+          { text: "Elle supprime la nécessité de tester le système intégré.", reason: "Chaque niveau de test conserve ses objectifs propres." }
+        ], answer: 0,
+        explanation: "Les modèles de cycle de vie influencent le moment et la manière dont les activités de test sont réalisées. Le modèle en V met en correspondance les activités de développement et de test ; la conception des tests peut commencer tôt, en parallèle des activités de développement correspondantes. (Chapitre 2.1.1)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.1.2",
+        question: "Une équipe affirme que les tests ne commencent qu'après la fin de toutes les activités de développement. Quelle bonne pratique de test contredit le mieux cette affirmation ?",
+        options: [
+          { text: "Chaque activité de développement devrait avoir une activité de test correspondante.", reason: "Cette pratique intègre les tests au cycle de vie au lieu de les repousser tous à la fin." },
+          { text: "Tous les tests devraient être exécutés uniquement par une équipe indépendante.", reason: "L'indépendance peut être bénéfique, mais elle n'impose pas de retarder toutes les activités de test." },
+          { text: "Les tests devraient commencer seulement quand le produit est déployé.", reason: "Cette proposition reporte encore davantage les tests et n'est pas une bonne pratique générale." },
+          { text: "Chaque défaut devrait être corrigé sans test de confirmation.", reason: "La correction doit être vérifiée par un test de confirmation approprié." }
+        ], answer: 0,
+        explanation: "Une bonne pratique consiste à associer chaque activité de développement à une activité de test correspondante. Cela favorise un test précoce et évite de considérer le test comme une phase qui ne commencerait qu'après tout le développement. (Chapitre 2.1.2)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.1.3",
+        question: "Dans une approche ATDD, à quel moment l'équipe prépare-t-elle les tests d'acceptation et sur quelle base ?",
+        options: [
+          { text: "Avant l'implémentation, à partir des critères d'acceptation convenus avec les parties prenantes.", reason: "L'ATDD utilise les critères d'acceptation pour élaborer les tests avant le développement de la fonctionnalité." },
+          { text: "Après la mise en production, à partir des défauts signalés par les utilisateurs.", reason: "Cela ne correspond pas à l'approche test-first de l'ATDD." },
+          { text: "Uniquement après que le développeur a choisi le comportement attendu.", reason: "Les critères sont établis avec les parties prenantes et guident l'implémentation." },
+          { text: "Avant la définition des exigences, à partir du code existant seulement.", reason: "Les tests ATDD sont dérivés des critères d'acceptation, pas uniquement du code." }
+        ], answer: 0,
+        explanation: "En ATDD, les tests d'acceptation sont conçus avant l'implémentation à partir des critères d'acceptation, généralement en collaboration entre les parties prenantes, les développeurs et les testeurs. Ils servent à préciser et à vérifier le comportement attendu. (Chapitre 2.1.3)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.1.4",
+        question: "Une organisation veut obtenir des retours fréquents sur chaque modification et livrer de manière fiable. Quelle pratique est cohérente avec DevOps ?",
+        options: [
+          { text: "Intégrer les changements fréquemment dans un pipeline automatisé de construction et de test, avec collaboration entre développement et opérations.", reason: "DevOps encourage la collaboration, l'intégration continue et l'automatisation pour obtenir des retours rapides." },
+          { text: "Isoler les équipes de développement et d'exploitation et reporter tous les tests à la livraison.", reason: "Cette organisation va à l'encontre de la collaboration et du feedback continu recherchés par DevOps." },
+          { text: "Supprimer les tests manuels et confier toutes les décisions à l'outil d'intégration continue.", reason: "L'automatisation est utile, mais elle ne remplace pas toutes les activités de test ni le jugement humain." },
+          { text: "Exécuter une seule campagne de test complète après chaque mise en production.", reason: "Cela retarde le feedback par rapport aux pratiques d'intégration et de livraison continues." }
+        ], answer: 0,
+        explanation: "DevOps vise à améliorer la collaboration entre les équipes de développement et d'exploitation. L'intégration et la livraison continues, soutenues par un pipeline automatisé de construction et de test, favorisent des retours plus rapides et des livraisons fiables. (Chapitre 2.1.4)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.1.6",
+        question: "À la fin d'une itération, l'équipe examine son processus de test et décide d'ajouter une revue des critères d'acceptation à l'itération suivante. De quelle activité s'agit-il ?",
+        options: [
+          { text: "Une rétrospective visant à identifier des améliorations et des actions concrètes.", reason: "Les rétrospectives examinent le travail réalisé et définissent des améliorations pour la suite." },
+          { text: "Un test de confirmation du produit livré.", reason: "La situation décrit l'amélioration du processus, pas la vérification d'un correctif." },
+          { text: "Un test de régression de la version précédente.", reason: "Aucun changement du produit ni contrôle des effets de bord n'est décrit." },
+          { text: "Une analyse des valeurs limites.", reason: "Cette technique conçoit des tests pour les limites de partitions, sans rapport avec l'amélioration du processus." }
+        ], answer: 0,
+        explanation: "Une rétrospective permet à l'équipe d'examiner ce qui s'est bien passé et ce qui peut être amélioré, puis de convenir d'actions concrètes pour les itérations ou projets suivants. (Chapitre 2.1.6)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.2.1",
+        question: "Un testeur vérifie une fonction isolée sans dépendre des autres composants du système. Quel niveau de test correspond le mieux à cet objectif ?",
+        options: [
+          { text: "Test de composants.", reason: "Ce niveau se concentre sur le test d'un composant isolé, souvent avec des éléments de remplacement." },
+          { text: "Test d'intégration de composants.", reason: "Il cible les interactions entre composants intégrés." },
+          { text: "Test système.", reason: "Il porte sur le comportement du système dans son ensemble." },
+          { text: "Test d'acceptation.", reason: "Il évalue l'aptitude à l'emploi et la satisfaction des besoins des utilisateurs ou autres parties prenantes." }
+        ], answer: 0,
+        explanation: "Le test de composants se concentre sur les composants individuels, généralement de manière isolée. Les tests d'intégration portent plutôt sur les interactions entre composants ou systèmes. (Chapitre 2.2.1)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.2.2",
+        question: "Une exigence indique que la page de recherche doit afficher les résultats en moins de deux secondes sous une charge définie. Quel type de test répond principalement à cette exigence ?",
+        options: [
+          { text: "Test non fonctionnel de performance.", reason: "Le temps de réponse sous charge est une caractéristique de performance." },
+          { text: "Test fonctionnel uniquement.", reason: "Le test fonctionnel vérifie ce que fait le système ; la contrainte de temps relève de la performance." },
+          { text: "Test de confirmation.", reason: "Aucun défaut corrigé à confirmer n'est mentionné." },
+          { text: "Test de composants uniquement.", reason: "Le niveau de test ne définit pas ici le type de caractéristique évalué ; l'exigence porte sur la performance." }
+        ], answer: 0,
+        explanation: "Le test non fonctionnel évalue des caractéristiques telles que la performance. Une exigence de temps de réponse sous une charge donnée est donc principalement vérifiée par des tests de performance. Les types de test peuvent être appliqués à différents niveaux de test. (Chapitre 2.2.2)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K3", objective: "FL-2.2.3",
+        question: "Un défaut signalé par un client est corrigé. Le test ayant révélé le défaut est rejoué et réussit ; une sélection de tests sur les fonctionnalités liées est également exécutée. Quels tests sont réalisés ?",
+        options: [
+          { text: "Un test de confirmation, puis des tests de régression.", reason: "Le premier vérifie le correctif ; les seconds recherchent les effets négatifs du changement sur d'autres zones." },
+          { text: "Des tests de régression, puis un test de confirmation.", reason: "L'ordre décrit commence par le test initial qui vérifie la correction." },
+          { text: "Deux tests de confirmation.", reason: "Les tests des fonctionnalités liées cherchent aussi des effets de bord et relèvent de la régression." },
+          { text: "Un test d'acceptation, puis un test système.", reason: "La situation distingue la vérification d'un correctif et la recherche d'effets de bord, pas des niveaux d'acceptation et système." }
+        ], answer: 0,
+        explanation: "Le test de confirmation rejoue le test qui avait échoué afin de vérifier que le défaut a été corrigé. Les tests de régression vérifient que le changement n'a pas entraîné de conséquences négatives dans d'autres parties du logiciel. (Chapitre 2.2.3)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K2", objective: "FL-2.3.1",
+        question: "Une application doit être migrée vers un nouveau système d'exploitation. Quelle activité est la plus appropriée dans le cadre du test de maintenance ?",
+        options: [
+          { text: "Évaluer les changements et l'impact de la migration, puis tester le nouvel environnement et les zones affectées.", reason: "Une migration peut exiger des tests de l'environnement cible et des tests de régression déterminés par l'analyse d'impact." },
+          { text: "Exécuter uniquement les tests d'acceptation d'origine sans tenir compte du nouvel environnement.", reason: "Cette approche ignore les risques et les effets potentiels de la migration." },
+          { text: "Ne tester que les nouvelles fonctions métier.", reason: "Une migration peut affecter des fonctions existantes et l'environnement opérationnel." },
+          { text: "Éviter tout test, puisque le code métier n'a pas été modifié.", reason: "Un changement d'environnement peut introduire des défaillances même si le code métier est inchangé." }
+        ], answer: 0,
+        explanation: "Le test de maintenance peut être déclenché par une migration vers un nouvel environnement. Il convient d'évaluer l'impact du changement, de tester l'adaptation à l'environnement cible et de réaliser des tests de régression appropriés. (Chapitre 2.3)"
+      },
+      {
+        chapter: "2 — Cycle de vie", level: "K3", objective: "FL-2.3.1",
+        question: "Une petite modification est apportée à un module partagé par plusieurs fonctions. Quelle information est la plus utile pour déterminer l'étendue des tests de maintenance ?",
+        options: [
+          { text: "L'analyse d'impact identifiant les parties modifiées, les dépendances et les risques de régression.", reason: "L'analyse d'impact aide à identifier les conséquences possibles du changement et à sélectionner les tests appropriés." },
+          { text: "Le nombre de lignes modifiées uniquement.", reason: "La taille du changement ne révèle pas à elle seule ses dépendances ni les conséquences possibles." },
+          { text: "Le résultat du dernier test de performance uniquement.", reason: "Ce résultat ne permet pas d'identifier les fonctions affectées par la modification." },
+          { text: "La date prévue de livraison uniquement.", reason: "La date peut influencer les contraintes, mais n'indique pas quelles zones doivent être retestées." }
+        ], answer: 0,
+        explanation: "L'analyse d'impact détermine quelles parties du système peuvent être affectées par une modification et aide à définir la portée des tests de maintenance, notamment des tests de régression. (Chapitre 2.3)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.1.1",
+        question: "Avant le développement, une équipe souhaite détecter les ambiguïtés et omissions d'une spécification. Quelle activité est appropriée ?",
+        options: [
+          { text: "Examiner statiquement la spécification, par exemple lors d'une revue.", reason: "Les exigences et spécifications sont des produits de travail qui peuvent être évalués sans exécuter le logiciel." },
+          { text: "Exécuter des tests de performance sur le code final.", reason: "Le code final n'est pas nécessaire pour examiner une spécification, et la performance ne cible pas ses ambiguïtés." },
+          { text: "Attendre que les utilisateurs rencontrent une défaillance en production.", reason: "Cela retarde la détection et n'est pas un examen statique du produit de travail." },
+          { text: "Lancer un test dynamique sans produit exécutable.", reason: "Un test dynamique nécessite l'exécution du logiciel." }
+        ], answer: 0,
+        explanation: "Le test statique peut être appliqué à des produits de travail tels que les exigences, les spécifications, les modèles et le code. Une revue de spécification peut révéler des ambiguïtés et des omissions sans exécuter le logiciel. (Chapitre 3.1.1)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.1.1",
+        question: "Une analyse statique automatisée doit être configurée pour détecter des violations de règles de codage. Quel produit de travail convient le mieux ?",
+        options: [
+          { text: "Le code source, qui peut être analysé sans exécuter le logiciel.", reason: "Le code source est un produit de travail structuré qui se prête à une analyse statique automatisée." },
+          { text: "Une session orale non enregistrée entre deux développeurs.", reason: "Une conversation non formalisée n'est pas un produit de travail que l'outil peut analyser." },
+          { text: "Les résultats d'une enquête de satisfaction utilisateur uniquement.", reason: "Ces résultats ne sont pas du code à examiner pour des violations de règles de codage." },
+          { text: "Le comportement mesuré uniquement pendant l'exécution sous charge.", reason: "Cela relève d'un test dynamique, pas d'une analyse statique du code." }
+        ], answer: 0,
+        explanation: "L'analyse statique automatisée s'applique à des produits de travail structurés, notamment le code source. Elle peut vérifier des règles et signaler des anomalies sans exécuter le logiciel. (Chapitre 3.1.1)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.1.2",
+        question: "Une revue de conception repère une incohérence avant que le code correspondant ne soit écrit. Quel avantage du test statique est illustré ?",
+        options: [
+          { text: "Il permet de détecter des défauts tôt, avant qu'ils ne se propagent aux produits de travail suivants.", reason: "La détection précoce peut éviter la propagation des défauts et réduire le coût de leur correction." },
+          { text: "Il prouve qu'aucune défaillance ne se produira à l'exécution.", reason: "Le test statique ne prouve pas l'absence de défaillances futures." },
+          { text: "Il remplace tous les tests dynamiques du système.", reason: "Le test statique et le test dynamique sont complémentaires et détectent des types de défauts différents." },
+          { text: "Il valide automatiquement l'aptitude à l'emploi auprès des utilisateurs.", reason: "L'aptitude à l'emploi doit être évaluée avec des activités adaptées, souvent au moyen de tests impliquant les utilisateurs." }
+        ], answer: 0,
+        explanation: "Le test statique peut révéler des défauts tôt, avant que le produit de travail concerné ne soit utilisé dans les activités suivantes. Cela peut réduire la propagation des défauts et le coût de leur correction. (Chapitre 3.1.2)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.1.3",
+        question: "Quelle affirmation distingue correctement le test statique du test dynamique ?",
+        options: [
+          { text: "Le test statique examine des produits de travail sans exécuter le logiciel ; le test dynamique nécessite son exécution.", reason: "La nécessité ou non d'exécuter le logiciel est une différence fondamentale entre ces approches." },
+          { text: "Le test statique ne peut examiner que du code, tandis que le test dynamique examine uniquement des exigences.", reason: "Le test statique peut porter sur divers produits de travail ; le test dynamique porte sur le comportement du logiciel exécuté." },
+          { text: "Le test dynamique ne peut révéler aucune défaillance.", reason: "Une défaillance est observée pendant l'exécution, ce qui relève du test dynamique." },
+          { text: "Les deux approches exigent toujours un logiciel exécutable.", reason: "Le test statique ne nécessite pas l'exécution du logiciel." }
+        ], answer: 0,
+        explanation: "Le test statique évalue un produit de travail sans exécuter le logiciel. Le test dynamique nécessite l'exécution et peut révéler des défaillances. Les deux approches sont complémentaires. (Chapitre 3.1.3)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.1",
+        question: "Une représentante métier examine régulièrement les prototypes et précise les critères d'acceptation avant le développement complet. Quel bénéfice est principalement recherché ?",
+        options: [
+          { text: "Obtenir tôt un retour des parties prenantes afin de mieux aligner le produit sur leurs besoins.", reason: "Un retour précoce et fréquent aide à clarifier les attentes et à réduire les malentendus." },
+          { text: "Remplacer toute validation ultérieure par une approbation informelle.", reason: "Le retour précoce ne supprime pas les activités de validation et de test prévues." },
+          { text: "Garantir que le prototype ne contient aucun défaut.", reason: "Le feedback ne garantit pas l'absence de défauts." },
+          { text: "Éviter de communiquer avec les parties prenantes pendant les itérations suivantes.", reason: "Le bénéfice vient justement d'une communication et d'un feedback réguliers." }
+        ], answer: 0,
+        explanation: "Un feedback précoce et fréquent des parties prenantes permet de clarifier les besoins, de détecter des malentendus et d'aider l'équipe à produire une solution mieux adaptée. (Chapitre 3.2.1)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.2",
+        question: "Lors d'une revue, les réviseurs ont d'abord examiné individuellement le document et relevé des anomalies. Quelle activité vient ensuite dans le processus générique de revue ?",
+        options: [
+          { text: "Communiquer et analyser les anomalies relevées.", reason: "Après la revue individuelle, les résultats sont communiqués et analysés avant les corrections et le rapport." },
+          { text: "Déclarer immédiatement le produit accepté sans examiner les anomalies.", reason: "Les anomalies doivent être analysées et traitées selon le processus et les critères de sortie." },
+          { text: "Répéter la planification en supprimant les réviseurs.", reason: "La revue est déjà planifiée et les réviseurs ont effectué l'examen individuel." },
+          { text: "Exécuter le logiciel pour transformer la revue en test dynamique.", reason: "Cela ne correspond pas à l'étape suivante du processus de revue." }
+        ], answer: 0,
+        explanation: "Le processus générique de revue comprend la planification, le lancement, la revue individuelle, la communication et l'analyse, puis la correction et le rapport. Après l'examen individuel, les anomalies sont donc communiquées et analysées. (Chapitre 3.2.2)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.3",
+        question: "Pendant une réunion de revue, une personne consigne les anomalies signalées et les décisions prises. Quel rôle cette personne remplit-elle principalement ?",
+        options: [
+          { text: "Le scribe.", reason: "Le scribe consigne les anomalies, décisions et informations pertinentes de la revue." },
+          { text: "L'auteur.", reason: "L'auteur a créé le produit de travail examiné." },
+          { text: "Le responsable de la revue.", reason: "Il assume la responsabilité générale et organise la revue." },
+          { text: "Le réviseur uniquement.", reason: "Le réviseur examine le produit de travail pour identifier les anomalies potentielles." }
+        ], answer: 0,
+        explanation: "Le scribe consigne les anomalies, les décisions et les informations importantes pendant la revue. Ce rôle est distinct de celui de l'auteur, du réviseur et du responsable de la revue. (Chapitre 3.2.3)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.4",
+        question: "Une organisation veut une revue très formelle, avec un processus défini, des rôles précis et la collecte de mesures. Quel type de revue correspond le mieux ?",
+        options: [
+          { text: "Une inspection.", reason: "L'inspection est le type de revue le plus formel et peut inclure des rôles et des métriques définis." },
+          { text: "Une revue informelle.", reason: "Elle n'a généralement pas de processus formel ni de rôles strictement définis." },
+          { text: "Une relecture informelle par l'auteur seul.", reason: "L'auteur seul ne constitue pas une revue formelle avec des réviseurs et des rôles définis." },
+          { text: "Un test de confirmation.", reason: "Il s'agit d'un test dynamique ou statique ciblé après correction, pas d'un type de revue." }
+        ], answer: 0,
+        explanation: "L'inspection est le type de revue le plus formel. Elle suit un processus défini, attribue des rôles précis et peut recueillir des mesures pour évaluer et améliorer le processus. (Chapitre 3.2.4)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.4",
+        question: "Lors d'une revue, l'auteur présente le document étape par étape afin d'expliquer son contenu et de recueillir des commentaires. Quel type de revue est le plus probable ?",
+        options: [
+          { text: "Une visite guidée (walkthrough).", reason: "Une visite guidée est généralement menée par l'auteur, qui parcourt le produit de travail avec les participants." },
+          { text: "Une inspection.", reason: "Une inspection est plus formelle et suit des rôles et étapes spécifiques ; elle n'est pas caractérisée par une présentation menée nécessairement par l'auteur." },
+          { text: "Un test de performance.", reason: "Il mesure une caractéristique de performance lors de l'exécution." },
+          { text: "Une analyse statique automatisée.", reason: "Elle est effectuée par un outil et ne correspond pas à une présentation collaborative menée par l'auteur." }
+        ], answer: 0,
+        explanation: "Dans une visite guidée, l'auteur guide généralement les participants à travers le produit de travail. Elle peut servir à partager des informations, recueillir des commentaires et détecter des anomalies. (Chapitre 3.2.4)"
+      },
+      {
+        chapter: "3 — Test statique", level: "K2", objective: "FL-3.2.5",
+        question: "Une revue tourne à la recherche de coupables et les participants hésitent à signaler des problèmes. Quelle mesure favorise le mieux la réussite des revues ?",
+        options: [
+          { text: "Créer un climat constructif où l'objectif est d'améliorer le produit, pas de blâmer son auteur.", reason: "Une culture de revue constructive facilite la détection et la communication des anomalies." },
+          { text: "Évaluer les participants selon le nombre de défauts attribués à chaque auteur.", reason: "Une approche culpabilisante décourage la participation et nuit à l'efficacité de la revue." },
+          { text: "Éviter de définir des objectifs pour la revue.", reason: "Des objectifs clairs aident les participants à se concentrer sur les résultats attendus." },
+          { text: "Inviter autant de personnes que possible sans tenir compte de leurs compétences ni de leur disponibilité.", reason: "Les participants doivent être choisis de manière adaptée et disposer du temps nécessaire." }
+        ], answer: 0,
+        explanation: "Les revues réussissent mieux lorsque leur objectif est clair, que les participants disposent du temps et des compétences nécessaires et que le climat reste constructif. La revue vise à améliorer le produit de travail, non à blâmer son auteur. (Chapitre 3.2.5)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K3", objective: "FL-4.2.3",
+        question: "Une règle accorde une remise si le client est membre (oui/non) et si son panier dépasse 100 € (oui/non). La table de décision est complète et à entrée limitée. Combien de règles distinctes doit-elle couvrir ?",
+        options: [
+          { text: "4 règles.", reason: "Deux conditions booléennes produisent 2 × 2 combinaisons." },
+          { text: "2 règles.", reason: "Cela ne couvre pas les quatre combinaisons possibles des deux conditions." },
+          { text: "3 règles.", reason: "La combinaison où les deux conditions sont fausses doit également figurer dans une table complète." },
+          { text: "8 règles.", reason: "Avec deux conditions binaires, le nombre de combinaisons est 2 puissance 2, soit 4." }
+        ], answer: 0,
+        explanation: "Une table de décision complète à entrée limitée contient toutes les combinaisons des conditions. Avec deux conditions ayant chacune deux valeurs, il y a 2 × 2 = 4 règles. (Chapitre 4.2.3)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K3", objective: "FL-4.2.4",
+        question: "Un système possède les états « Déconnecté », « Connecté » et « Verrouillé ». Une suite atteint les trois états, mais ne teste jamais l'événement « se déconnecter » depuis « Connecté ». Quelle conclusion est correcte ?",
+        options: [
+          { text: "La couverture des états peut être complète alors que la couverture des transitions ne l'est pas.", reason: "Visiter chaque état ne garantit pas que chaque transition valide a été exercée." },
+          { text: "La couverture des transitions est complète puisqu'on a visité tous les états.", reason: "Il faut exercer les transitions, pas seulement atteindre les états." },
+          { text: "La couverture des états est nécessairement incomplète.", reason: "Les trois états peuvent avoir été atteints malgré la transition manquante." },
+          { text: "Les tests de transition ne s'appliquent qu'aux événements invalides.", reason: "La technique modélise et teste les transitions valides et peut aussi aider à examiner les transitions invalides." }
+        ], answer: 0,
+        explanation: "La couverture des états mesure si les états ont été atteints, tandis que la couverture des transitions mesure si les transitions pertinentes ont été exercées. Atteindre tous les états ne garantit donc pas la couverture de toutes les transitions. (Chapitre 4.2.4)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K3", objective: "FL-4.3.1",
+        question: "Dans un fragment de code avec une décision à deux issues, un test exécute toutes les instructions exécutables, mais ne prend que l'issue vraie. Quelle couverture est atteinte ?",
+        options: [
+          { text: "100 % de couverture des instructions, mais pas 100 % de couverture des branches.", reason: "Toutes les instructions sont exécutées, mais l'issue fausse de la décision ne l'est pas." },
+          { text: "100 % de couverture des branches, mais pas nécessairement des instructions.", reason: "La branche fausse n'a pas été exercée, donc la couverture des branches n'est pas complète." },
+          { text: "0 % de couverture des instructions et des branches.", reason: "Les instructions exécutées contribuent à la couverture des instructions." },
+          { text: "100 % de couverture des chemins.", reason: "La couverture des instructions sur une issue ne garantit ni les deux branches ni tous les chemins." }
+        ], answer: 0,
+        explanation: "La couverture des instructions est le rapport entre les instructions exécutées et les instructions exécutables. Une suite peut atteindre 100 % des instructions sans exercer toutes les issues d'une décision ; la couverture des branches n'est alors pas complète. (Chapitre 4.3.1)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.3.3",
+        question: "Une équipe mesure la couverture des branches et découvre qu'une issue d'une décision n'a jamais été exercée. Quel est l'intérêt principal de cette information ?",
+        options: [
+          { text: "Repérer une lacune de test et concevoir des tests supplémentaires pour examiner le comportement non couvert.", reason: "La couverture structurelle peut révéler des éléments de la structure du code qui n'ont pas encore été testés." },
+          { text: "Prouver que toutes les exigences utilisateur sont satisfaites.", reason: "La couverture du code ne démontre pas à elle seule la couverture des exigences." },
+          { text: "Prouver que le code ne contient aucun défaut.", reason: "Une couverture élevée ne garantit pas l'absence de défauts." },
+          { text: "Remplacer les tests fondés sur les exigences par des mesures de code.", reason: "Les tests boîte blanche complètent les autres techniques, ils ne les remplacent pas." }
+        ], answer: 0,
+        explanation: "Les mesures de couverture structurelle montrent quelles parties de la structure du code ont été exercées et peuvent révéler des lacunes dans la suite de tests. Elles ne prouvent ni l'absence de défauts ni la satisfaction de toutes les exigences. (Chapitre 4.3.3)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.4.1",
+        question: "Un testeur expérimenté ajoute des cas pour les valeurs nulles, les champs vides et les caractères inhabituels parce que ces situations ont souvent causé des défauts dans des projets précédents. Quelle technique utilise-t-il ?",
+        options: [
+          { text: "La supposition d'erreurs (error guessing).", reason: "Cette technique s'appuie sur les connaissances et l'expérience des testeurs concernant les erreurs et défauts fréquents." },
+          { text: "L'analyse des valeurs limites.", reason: "Elle sélectionne des valeurs aux limites des partitions ; elle ne décrit pas ici l'utilisation de l'expérience passée." },
+          { text: "Le test de décision.", reason: "Cette technique dérive des tests des combinaisons de conditions et des résultats." },
+          { text: "Le test de transition d'état.", reason: "Il s'appuie sur un modèle d'états, d'événements et de transitions." }
+        ], answer: 0,
+        explanation: "La supposition d'erreurs utilise les connaissances du testeur, notamment les erreurs fréquentes et les défauts observés lors de projets antérieurs, pour concevoir des tests susceptibles de révéler des anomalies. (Chapitre 4.4.1)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.4.2",
+        question: "Pendant une session de 45 minutes, une testeuse explore une fonctionnalité, conçoit et exécute des tests au fil de ses découvertes, en suivant une charte d'exploration. Quelle approche décrit cette activité ?",
+        options: [
+          { text: "Le test exploratoire.", reason: "Dans le test exploratoire, l'apprentissage, la conception et l'exécution des tests se déroulent simultanément, souvent avec une charte." },
+          { text: "Le test de régression automatisé.", reason: "Aucune suite automatisée existante ni recherche d'effets de bord après un changement n'est décrite." },
+          { text: "L'analyse statique.", reason: "La situation décrit l'exécution de tests sur une fonctionnalité, pas l'examen d'un produit sans exécution." },
+          { text: "Le test de confirmation.", reason: "Aucun défaut corrigé dont la correction doit être confirmée n'est mentionné." }
+        ], answer: 0,
+        explanation: "Le test exploratoire associe l'apprentissage, la conception et l'exécution des tests. Une charte peut définir les objectifs d'une session limitée dans le temps et guider l'exploration. (Chapitre 4.4.2)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.4.3",
+        question: "Une équipe vérifie chaque écran à l'aide d'une liste préparée à partir des défauts fréquemment rencontrés dans ses produits. Quelle technique utilise-t-elle ?",
+        options: [
+          { text: "Le test basé sur une checklist.", reason: "Cette technique utilise une liste de conditions ou de points à vérifier, souvent fondée sur l'expérience et les défauts antérieurs." },
+          { text: "Le test basé sur les transitions d'état.", reason: "Il exige un modèle des états et des événements du système." },
+          { text: "Le test en boîte blanche.", reason: "Il utilise la structure interne du code pour concevoir les tests." },
+          { text: "Le test de performance.", reason: "Il évalue des caractéristiques comme le temps de réponse ou le comportement sous charge." }
+        ], answer: 0,
+        explanation: "Le test basé sur une checklist utilise une liste de conditions ou de points de contrôle à vérifier. Les checklists peuvent s'appuyer sur l'expérience, les défauts fréquents et les attentes de qualité. (Chapitre 4.4.3)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.5.1",
+        question: "Avant le développement d'une fonctionnalité, développeurs, testeurs et représentants métier discutent ensemble d'une User Story et de ses exemples. Quel bénéfice recherchent-ils principalement ?",
+        options: [
+          { text: "Partager une compréhension commune de la fonctionnalité et de son comportement attendu.", reason: "La collaboration autour d'une User Story aide les parties prenantes à clarifier et partager leur compréhension." },
+          { text: "Éviter toute communication supplémentaire pendant le développement.", reason: "La collaboration est continue et ne vise pas à supprimer les échanges ultérieurs." },
+          { text: "Remplacer les critères d'acceptation par une conception technique détaillée.", reason: "Les exemples et critères précisent le comportement attendu sans se substituer à la conception technique." },
+          { text: "Garantir qu'aucun défaut ne sera introduit lors du codage.", reason: "La collaboration réduit les malentendus possibles, mais ne garantit pas l'absence de défauts." }
+        ], answer: 0,
+        explanation: "La rédaction collaborative des User Stories implique les parties prenantes concernées afin de clarifier les besoins, partager la compréhension et convenir du comportement attendu avant l'implémentation. (Chapitre 4.5.1)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.5.3",
+        question: "Une équipe pratique l'ATDD pour une User Story. Quelle activité est cohérente avec cette approche ?",
+        options: [
+          { text: "Élaborer des tests d'acceptation à partir des critères d'acceptation avant l'implémentation.", reason: "L'ATDD dérive les tests des critères d'acceptation avant le développement de la fonctionnalité." },
+          { text: "Écrire les tests uniquement après la livraison, à partir des défauts signalés.", reason: "L'ATDD est une approche test-first et ne reporte pas la création des tests après la livraison." },
+          { text: "Éviter la collaboration avec les représentants métier.", reason: "L'ATDD repose sur la collaboration entre les parties prenantes, les développeurs et les testeurs." },
+          { text: "Utiliser exclusivement des tests de performance sans critères d'acceptation.", reason: "Les tests ATDD sont dérivés des critères d'acceptation et couvrent le comportement attendu." }
+        ], answer: 0,
+        explanation: "En ATDD, les tests d'acceptation sont conçus avant l'implémentation à partir des critères d'acceptation, dans le cadre d'une collaboration entre les parties prenantes, les développeurs et les testeurs. (Chapitre 4.5.3)"
+      },
+      {
+        chapter: "4 — Analyse et conception des tests", level: "K2", objective: "FL-4.5.2",
+        question: "Une équipe veut vérifier si ses critères d'acceptation sont suffisamment précis pour dériver des tests. Lequel est le plus directement testable ?",
+        options: [
+          { text: "Après trois tentatives de connexion échouées, le compte est verrouillé et un message indique la durée du verrouillage.", reason: "Le nombre de tentatives, le résultat attendu et le message peuvent être vérifiés par des tests." },
+          { text: "La connexion doit être facile à utiliser.", reason: "« Facile à utiliser » est trop vague sans critères mesurables ou observables." },
+          { text: "Le système doit être moderne et agréable.", reason: "Ces termes sont subjectifs et ne définissent pas de conditions précises de vérification." },
+          { text: "La sécurité doit être excellente.", reason: "« Excellente » n'indique pas de résultat mesurable ni de condition d'acceptation." }
+        ], answer: 0,
+        explanation: "Les critères d'acceptation définissent les conditions qu'une fonctionnalité doit satisfaire et servent de base aux tests d'acceptation. Ils doivent être suffisamment clairs et vérifiables pour permettre d'évaluer si le résultat est acceptable. (Chapitre 4.5.2)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.1.1",
+        question: "Une partie prenante demande où seront décrits la portée, les objectifs, l'approche, les ressources et le calendrier des tests. Quel produit de test doit-on consulter ?",
+        options: [
+          { text: "Le plan de test.", reason: "Le plan de test décrit notamment le contexte, les objectifs, l'approche, les ressources et le calendrier des activités de test." },
+          { text: "Le rapport de défaut uniquement.", reason: "Un rapport de défaut documente une anomalie particulière et non l'organisation globale des tests." },
+          { text: "Le journal d'exécution uniquement.", reason: "Un journal consigne des résultats d'exécution, pas la planification globale." },
+          { text: "Le code source.", reason: "Le code décrit l'implémentation, pas la portée et l'organisation des activités de test." }
+        ], answer: 0,
+        explanation: "Le plan de test décrit les objectifs, la portée, l'approche, les ressources, le calendrier, les risques et les critères pertinents pour les activités de test. Son contenu est adapté au contexte du projet. (Chapitre 5.1.1)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.1.2",
+        question: "Pendant la planification d'une itération, quelle contribution du testeur aide le mieux l'équipe à organiser le travail ?",
+        options: [
+          { text: "Clarifier les critères d'acceptation, identifier les risques et contribuer à estimer les activités de test.", reason: "Les testeurs contribuent à la planification en apportant leur expertise sur la testabilité, les risques et l'effort de test." },
+          { text: "Attendre que toutes les fonctionnalités soient codées avant d'examiner le contenu de l'itération.", reason: "Cette attente prive l'équipe de la contribution précoce des testeurs." },
+          { text: "Décider seuls des priorités métier sans consulter le Product Owner.", reason: "La priorisation métier relève d'une collaboration avec les parties prenantes responsables." },
+          { text: "Remplacer l'estimation de l'équipe par une estimation définitive du testeur.", reason: "L'estimation est une activité collaborative ; le testeur apporte une contribution, pas une décision unilatérale." }
+        ], answer: 0,
+        explanation: "Les testeurs contribuent aux planifications d'itération et de release en analysant la testabilité des éléments, en clarifiant les critères d'acceptation, en identifiant les risques et en estimant les activités de test nécessaires. (Chapitre 5.1.2)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.1.3",
+        question: "Avant de commencer l'exécution d'un niveau de test, l'équipe vérifie que l'environnement et les données de test sont prêts. À quoi correspondent principalement ces vérifications ?",
+        options: [
+          { text: "À des critères d'entrée.", reason: "Les critères d'entrée définissent les conditions préalables à satisfaire pour commencer une activité de test." },
+          { text: "À des critères de sortie.", reason: "Les critères de sortie définissent les conditions permettant de considérer l'activité comme terminée." },
+          { text: "À des objectifs de couverture déjà atteints.", reason: "La couverture atteinte peut être un critère de sortie, mais la disponibilité préalable de l'environnement et des données relève de l'entrée." },
+          { text: "À une mesure de densité des défauts.", reason: "La densité des défauts est une mesure de qualité, pas une condition préalable d'entrée." }
+        ], answer: 0,
+        explanation: "Les critères d'entrée définissent les conditions préalables nécessaires au démarrage d'une activité de test, par exemple la disponibilité de l'environnement, des données ou des produits de test. Les critères de sortie définissent plutôt les conditions de fin. (Chapitre 5.1.3)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K3", objective: "FL-5.1.4",
+        question: "Pour estimer l'effort d'un test, l'équipe utilise la technique à trois points : estimation optimiste a = 3 jours, la plus probable m = 6 jours et pessimiste b = 15 jours. Avec E = (a + 4m + b) / 6, quelle estimation obtient-elle ?",
+        options: [
+          { text: "7 jours.", reason: "(3 + 4 × 6 + 15) / 6 = 42 / 6 = 7." },
+          { text: "6 jours.", reason: "C'est l'estimation la plus probable, pas le résultat pondéré de la formule." },
+          { text: "8 jours.", reason: "Le calcul avec les valeurs fournies donne 7 jours." },
+          { text: "24 jours.", reason: "La formule pondère les trois estimations puis divise leur somme pondérée par 6." }
+        ], answer: 0,
+        explanation: "Avec la formule E = (a + 4m + b) / 6, le calcul donne (3 + 4 × 6 + 15) / 6 = 42 / 6 = 7 jours. (Chapitre 5.1.4)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.1.6",
+        question: "Une équipe réalise beaucoup de tests rapides au niveau des composants et moins de tests de bout en bout, plus coûteux et plus lents. Quel concept cela illustre-t-il ?",
+        options: [
+          { text: "La pyramide des tests.", reason: "La pyramide représente généralement un volume plus important de tests rapides aux niveaux inférieurs et moins de tests aux niveaux supérieurs." },
+          { text: "La couverture des transitions.", reason: "Cette technique vérifie les transitions d'un modèle d'états, pas la répartition des tests par niveau." },
+          { text: "Le test exhaustif.", reason: "La pyramide ne signifie pas que toutes les combinaisons sont testées." },
+          { text: "La gestion de configuration.", reason: "Elle contrôle les versions et relations des éléments, pas la distribution des tests." }
+        ], answer: 0,
+        explanation: "La pyramide des tests illustre une stratégie avec davantage de tests aux niveaux inférieurs, généralement plus rapides et moins coûteux, et moins de tests aux niveaux supérieurs. La répartition exacte dépend du contexte. (Chapitre 5.1.6)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K3", objective: "FL-5.2.1",
+        question: "Pour comparer les risques, un projet utilise le calcul « probabilité × impact ». Un risque a une probabilité évaluée à 4 et un impact évalué à 3. Quel niveau calculé obtient-on selon cette règle ?",
+        options: [
+          { text: "12.", reason: "Selon la règle donnée, 4 × 3 = 12." },
+          { text: "7.", reason: "L'addition ne correspond pas à la formule de calcul indiquée." },
+          { text: "1.", reason: "La soustraction ou le quotient des valeurs ne correspond pas à la règle donnée." },
+          { text: "Impossible à calculer, même si les deux valeurs sont fournies.", reason: "Le projet a explicitement défini une règle de calcul et fourni les deux facteurs." }
+        ], answer: 0,
+        explanation: "Le risque est caractérisé notamment par sa probabilité et son impact. Selon l'échelle et la méthode retenues par le projet, le niveau peut être calculé en combinant ces deux facteurs ; ici, 4 × 3 = 12. (Chapitre 5.2.1)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.2.3",
+        question: "L'analyse identifie un risque élevé de perte de données lors d'une opération de sauvegarde. Quelle réponse de test est la plus cohérente ?",
+        options: [
+          { text: "Prioriser des tests ciblés sur la sauvegarde et la restauration, avec une profondeur adaptée au risque.", reason: "L'analyse des risques produit influence la portée, le niveau de détail et la priorité des tests." },
+          { text: "Reporter tous les tests de sauvegarde à la fin, quel que soit le risque.", reason: "Cela ne tient pas compte de la priorité accrue d'un risque produit élevé." },
+          { text: "Tester uniquement les couleurs de l'interface.", reason: "Ces tests ne ciblent pas le risque de perte de données identifié." },
+          { text: "Considérer le risque comme éliminé dès qu'un seul test de sauvegarde réussit.", reason: "Un résultat positif isolé ne démontre pas à lui seul que le risque est éliminé." }
+        ], answer: 0,
+        explanation: "L'analyse et le contrôle des risques produit guident les tests : les zones à risque élevé reçoivent généralement une priorité et une profondeur de test plus importantes. Ici, les scénarios de sauvegarde et de restauration répondent directement au risque identifié. (Chapitre 5.2.3)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.3.1",
+        question: "Un responsable veut suivre la progression de l'exécution des tests pendant une campagne. Quelle mesure répond le plus directement à ce besoin ?",
+        options: [
+          { text: "Le nombre ou le pourcentage de cas de test exécutés, avec leur statut.", reason: "Cette mesure renseigne directement sur l'avancement de l'exécution des tests." },
+          { text: "Le nombre de lignes de code écrites par les développeurs.", reason: "Cette mesure ne décrit pas directement la progression de l'exécution des tests." },
+          { text: "La couleur préférée des membres de l'équipe.", reason: "Cette information ne mesure ni l'avancement ni la qualité des tests." },
+          { text: "Le nombre de fonctionnalités demandées après la release.", reason: "Cela concerne l'évolution du périmètre, pas le statut d'exécution de la campagne en cours." }
+        ], answer: 0,
+        explanation: "Les métriques de test servent à surveiller et contrôler les activités de test. Le nombre ou le pourcentage de cas exécutés et leur statut (réussi, échoué, bloqué, non exécuté) permettent de suivre l'avancement de l'exécution. (Chapitre 5.3.1)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.4.1",
+        question: "Après une mise à jour, une équipe doit pouvoir retrouver quelle version du produit, des données et des scripts a servi à une exécution. Quelle pratique est la plus appropriée ?",
+        options: [
+          { text: "Gérer les versions et les relations des éléments de test et du produit sous configuration.", reason: "La gestion de configuration identifie et contrôle les versions des éléments afin de soutenir la traçabilité et la reproductibilité." },
+          { text: "Conserver uniquement le rapport final sans identifier les versions utilisées.", reason: "Sans versions identifiées, il est difficile de reproduire ou d'interpréter les résultats." },
+          { text: "Renommer les fichiers au hasard après chaque exécution.", reason: "Cela empêche le contrôle cohérent des versions et des relations entre éléments." },
+          { text: "Supprimer les données et scripts dès qu'un test est terminé.", reason: "La suppression empêcherait de reproduire les tests ou d'examiner les résultats." }
+        ], answer: 0,
+        explanation: "La gestion de configuration identifie, contrôle et suit les versions des éléments pertinents, notamment les objets de test et les produits de test. Elle favorise la traçabilité et la reproductibilité des résultats. (Chapitre 5.4)"
+      },
+      {
+        chapter: "5 — Gestion des tests", level: "K2", objective: "FL-5.5.1",
+        question: "Un testeur signale un défaut afin qu'un développeur puisse le reproduire. Quelles informations sont les plus utiles dans le rapport ?",
+        options: [
+          { text: "Les étapes de reproduction, le résultat attendu, le résultat obtenu et le contexte d'exécution.", reason: "Ces éléments permettent de comprendre, reproduire et analyser l'anomalie." },
+          { text: "L'opinion personnelle du testeur sans détail sur le comportement observé.", reason: "Une opinion seule ne permet pas de reproduire ni d'analyser le défaut." },
+          { text: "Uniquement le nom du développeur responsable.", reason: "L'attribution ne décrit pas l'anomalie ni les conditions de sa reproduction." },
+          { text: "Uniquement la date de livraison prévue.", reason: "La date ne fournit pas les détails nécessaires pour comprendre et reproduire le défaut." }
+        ], answer: 0,
+        explanation: "Un rapport de défaut doit fournir suffisamment d'informations pour comprendre et reproduire le problème, notamment les étapes, le résultat attendu et obtenu, ainsi que le contexte pertinent. Les rapports peuvent aussi contenir un identifiant, la gravité, la priorité et le statut. (Chapitre 5.5)"
+      }
     ];
 
     let deck = [];
