@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISTQB Sprint — Entraînement Fondation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#172033",
+            indigo: { 550: "#5965d8", 650: "#4e56c5" },
+            coral: "#ef6a67",
+            emerald: "#20b486"
+          },
+          boxShadow: { soft: "0 10px 30px rgba(27,39,74,.08)" }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { -webkit-tap-highlight-color: transparent; }
+    .option-card { transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease; }
+    .option-card:not(.locked):hover { transform: translateY(-1px); border-color: #818cf8; box-shadow: 0 8px 20px rgba(79,70,229,.08); }
+    .option-card.correct { border-color: #20b486; background: #ecfdf5; }
+    .option-card.wrong { border-color: #ef6a67; background: #fff1f0; }
+    .option-card.dimmed { opacity: .62; }
+    .progress-fill { transition: width .35s ease; }
+    .fade-in { animation: fadeIn .28s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-ink antialiased">
+  <header class="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-550 text-lg font-bold text-white shadow-sm">I</div>
+        <div class="min-w-0">
+          <p class="truncate text-sm font-bold sm:text-base">ISTQB Sprint</p>
+          <p class="hidden text-xs text-slate-500 sm:block">Niveau Fondation v4.0</p>
+        </div>
+      </div>
+      <div class="flex min-w-0 flex-1 items-center justify-end gap-3 sm:max-w-md">
+        <div class="hidden min-w-[150px] flex-1 sm:block">
+          <div class="mb-1 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+            <span id="chapterTop">Chapitre 1</span>
+            <span id="questionTop">Question 1</span>
+          </div>
+          <div class="relative h-2 overflow-hidden rounded-full bg-slate-200">
+            <div id="successFill" class="progress-fill absolute left-0 top-0 h-full rounded-full bg-emerald"></div>
+            <div class="absolute bottom-0 top-0 w-px bg-amber-500" style="left:65%"></div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 px-3 py-2 text-right">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Réussite</p>
+          <p id="scoreTop" class="text-lg font-black text-emerald">0%</p>
+        </div>
+        <button id="endButton" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-coral hover:text-coral sm:px-4 sm:text-sm">Terminer</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-9">
+    <section id="quizCard" class="fade-in rounded-2xl border border-slate-200/70 bg-white shadow-soft">
+      <div class="border-b border-slate-100 px-5 py-4 sm:px-8">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span id="chapterBadge" class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-650">Chapitre 1</span>
+            <span id="levelBadge" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">K2</span>
+          </div>
+          <span id="questionCount" class="text-xs font-bold text-slate-400">1 / 30</span>
+        </div>
+      </div>
+      <div class="px-5 py-6 sm:px-8 sm:py-8">
+        <h1 id="questionText" class="mb-6 text-xl font-black leading-snug text-slate-800 sm:text-2xl"></h1>
+        <div id="options" class="space-y-3" role="radiogroup"></div>
+        <div id="feedback" class="mt-5 hidden rounded-2xl border p-5">
+          <div class="mb-2 flex items-center gap-2">
+            <span id="feedbackIcon" class="grid h-7 w-7 place-items-center rounded-full text-sm font-black"></span>
+            <h2 id="feedbackTitle" class="font-black"></h2>
+          </div>
+          <p id="explanation" class="text-sm leading-6 text-slate-600"></p>
+          <div id="wrongReasons" class="mt-3 space-y-2 border-t border-slate-200/70 pt-3"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between border-t border-slate-100 px-5 py-4 sm:px-8">
+        <p class="text-xs text-slate-400"><span class="font-bold text-slate-500">Objectif :</span> <span id="objectiveText"></span></p>
+        <button id="validateButton" disabled class="ml-3 rounded-xl bg-slate-200 px-5 py-3 text-sm font-black text-slate-400 transition disabled:cursor-not-allowed">Valider</button>
+        <button id="nextButton" class="ml-3 hidden rounded-xl bg-indigo-550 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-indigo-650">Question suivante</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+      <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-50 text-xl">🏁</div>
+      <h2 class="text-2xl font-black text-slate-800">Session terminée</h2>
+      <p class="mt-2 text-sm text-slate-500">Voici ton bilan sur les questions répondues.</p>
+      <div class="my-6 grid grid-cols-3 gap-3">
+        <div class="rounded-xl bg-slate-50 p-3 text-center"><p id="summaryCorrect" class="text-xl font-black text-emerald">0</p><p class="text-xs text-slate-500">Réussites</p></div>
+        <div class="rounded-xl bg-slate-50 p-3 text-center"><p id="summaryWrong" class="text-xl font-black text-coral">0</p><p class="text-xs text-slate-500">Erreurs</p></div>
+        <div class="rounded-xl bg-slate-50 p-3 text-center"><p id="summaryRate" class="text-xl font-black text-indigo-650">0%</p><p class="text-xs text-slate-500">Taux</p></div>
+      </div>
+      <button id="restartButton" class="w-full rounded-xl bg-indigo-550 px-5 py-3 font-black text-white transition hover:bg-indigo-650">Recommencer</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // ==========================================================
+      // BANQUE ISTQB — comment clair : collez ici vos nouvelles questions
+      // Format : { chapter, level, objective, question, options:[{text,reason?}], answer: index, explanation }
+      // Les questions doivent être haut niveau et basées strictement sur le syllabus v4.0.
+      // ==========================================================
+      {chapter:"1 — Fondamentaux",level:"K3",objective:"FL-1.2.3",question:"Lors d'une revue statique, un analyste constate qu'une formule est absente d'une spécification. Quelle séquence décrit correctement les concepts ?",options:[
+        {text:"Une défaillance est constatée, puis transformée en défaut."},{text:"Une erreur d'auteur crée directement une défaillance sans défaut."},{text:"Une erreur humaine peut produire un défaut dans la spécification ; la cause fondamentale doit être recherchée."},{text:"Une anomalie devient automatiquement une cause racine."}],answer:2,explanation:"Le syllabus distingue l'erreur humaine, le défaut produit dans un artefact, la défaillance lors d'une exécution et la cause racine qui explique l'apparition du problème. Dans une revue statique, le défaut peut être constaté directement, sans défaillance (chapitre 1.2.3)."},
+      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.1.2",question:"Une défaillance est reproduite après un test. Quelle activité appartient au débogage plutôt qu'au test ?",options:[
+        {text:"Comparer le résultat obtenu au résultat attendu."},{text:"Diagnostiquer la cause du défaut puis corriger le code."},{text:"Programmer puis exécuter un test de régression."},{text:"Enregistrer le résultat dans un log de test."}],answer:1,explanation:"Lorsqu'un test dynamique provoque une défaillance, le débogage consiste à trouver la cause, analyser les causes et corriger le défaut. Le test peut ensuite confirmer que le correctif est efficace (chapitre 1.1.2)."},
+      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.3.1",question:"L'équipe a passé quatre mois à répéter exactement les mêmes cas de régression sans trouver de défaut nouveau. Quel principe est le plus directement illustré ?",options:[
+        {text:"Le test exhaustif est possible avec assez de temps."},{text:"Les tests perdent de leur efficacité s'ils sont répétés sans évolution."},{text:"Les tests montrent toujours l'absence de défauts."},{text:"L'usure des tests n'affecte que les tests exploratoires."}],answer:1,explanation:"Le principe d'usure des tests indique que la répétition des mêmes tests les rend progressivement moins efficaces pour détecter de nouveaux défauts. Il faut modifier les tests ou les données et écrire de nouveaux tests (chapitre 1.3)."},
+      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.4.1",question:"À quel moment du processus de test doit-on répondre principalement à « que faut-il tester ? » ?",options:[
+        {text:"Lors de la planification des tests."},{text:"Lors de l'analyse de test."},{text:"Lors de l'exécution des tests."},{text:"Lors de la clôture des tests."}],answer:1,explanation:"L'analyse de test identifie les caractéristiques testables, les conditions de test prioritaires et les risques associés. Elle répond donc à « que tester ? » (chapitre 1.4.1)."},
+      {chapter:"1 — Fondamentaux",level:"K3",objective:"FL-1.4.4",question:"Un responsable veut prouver que chaque exigence a fait l'objet d'au moins un test. Quelle relation est la plus pertinente ?",options:[
+        {text:"Résultats de test vers risques."},{text:"Cas de test vers exigences."},{text:"Risques vers environnement de test."},{text:"Défauts vers plan de test."}],answer:1,explanation:"La traçabilité des cas de test vers les exigences permet de vérifier que les exigences sont couvertes. Elle soutient aussi l'évaluation de la couverture (chapitre 1.4.4)."},
+      {chapter:"1 — Fondamentaux",level:"K2",objective:"FL-1.5.3",question:"Une équipe critique une trop forte indépendance du test car les testeurs connaissent mal les contraintes métier. Quel est l'inconvénient décrit ?",options:[
+        {text:"Les testeurs indépendants trouvent forcément moins de défauts."},{text:"L'indépendance empêche toute détection de défauts."},{text:"Les testeurs indépendants peuvent être isolés et devenir un goulot d'étranglement."},{text:"L'indépendance supprime la nécessité de planifier les tests."}],answer:2,explanation:"L'indépendance peut isoler les testeurs, réduire la collaboration, créer des problèmes de communication et être perçue comme un goulot d'étranglement. Elle reste utile pour compléter les perspectives (chapitre 1.5.3)."},
+      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.1.1",question:"Dans un projet séquentiel, que peut-on anticiper comparativement à un projet Agile ?",options:[
+        {text:"Les tests dynamiques débutent obligatoirement avant les revues."},{text:"Les testeurs peuvent rejoindre la revue, l'analyse et la conception dès les phases initiales."},{text:"Il n'existe jamais de test de régression."},{text:"L'automatisation doit être écartée."}],answer:1,explanation:"Dans les modèles séquentiels, les testeurs participent souvent tôt aux revues, à l'analyse et à la conception, tandis que les tests dynamiques exécutables arrivent généralement plus tard (chapitre 2.1.1)."},
+      {chapter:"2 — Cycle de vie",level:"K1",objective:"FL-2.1.2",question:"Quelle pratique est applicable à tous les modèles de cycle de vie ?",options:[
+        {text:"Le test ne doit commencer qu'après le codage."},{text:"Chaque activité de développement doit avoir une activité de test correspondante."},{text:"Tous les niveaux de test doivent être supprimés."},{text:"Les testeurs ne doivent pas participer aux revues."}],answer:1,explanation:"Une bonne pratique indépendante du modèle consiste à associer chaque activité de développement à une activité de test afin d'appliquer le contrôle qualité (chapitre 2.1.2)."},
+      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.1.4",question:"Une équipe vise des feedbacks rapides avec intégration continue et tests automatisés. Quelle pratique DevOps est la plus cohérente ?",options:[
+        {text:"Un pipeline intégrant build, tests et livraison."},{text:"Le report de tous les tests après la livraison."},{text:"L'élimination des tests manuels, y compris ceux du point de vue utilisateur."},{text:"La suppression de toute analyse statique."}],answer:0,explanation:"DevOps favorise les chaînes intégrées, CI/CD et l'automatisation dans un pipeline de livraison. Les tests manuels restent nécessaires, notamment du point de vue utilisateur (chapitre 2.1.4)."},
+      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.1.5",question:"Une équipe veut appliquer shift left sur une spécification encore ambiguë. Quelle action est appropriée ?",options:[
+        {text:"Attendre le test système pour découvrir les ambiguïtés."},{text:"Revoir la spécification du point de vue des tests."},{text:"Commencer uniquement par les tests de performance."},{text:"Écrire le code avant toute revue."}],answer:1,explanation:"Le shift left commence avec la revue précoce des spécifications pour trouver ambiguïtés, omissions et incohérences (chapitre 2.1.5)."},
+      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.2.1",question:"Une interface entre deux classes doit être testée avec un harnais minimal. Quel niveau est le plus adapté ?",options:[
+        {text:"Test d'intégration de composants."},{text:"Test d'acceptation."},{text:"Test d'intégration du système."},{text:"Test de maintenance."}],answer:0,explanation:"Les tests d'intégration de composants portent sur les interfaces et interactions entre composants. Ils dépendent de la stratégie ascendante, descendante ou big-bang (chapitre 2.2.1)."},
+      {chapter:"2 — Cycle de vie",level:"K3",objective:"FL-2.2.3",question:"Après correction d'un défaut bloquant, les tests « red » sont réexécutés, puis les modules voisins sont vérifiés. Quels tests sont réalisés ?",options:[
+        {text:"Uniquement des tests de confirmation."},{text:"Uniquement des tests non fonctionnels."},{text:"Des tests de confirmation, puis des tests de régression."},{text:"Un test statique suivi d'une clôture."}],answer:2,explanation:"Le test de confirmation vérifie la correction du défaut. Le test de régression vérifie qu'aucune conséquence négative n'est apparue dans l'objet corrigé ou ses connexions (chapitre 2.2.3)."},
+      {chapter:"2 — Cycle de vie",level:"K2",objective:"FL-2.3.1",question:"Une application est migrée d'une plateforme vers une autre. Quel périmètre est le plus pertinent ?",options:[
+        {text:"Tester uniquement la donnée archivée."},{text:"Tester le nouvel environnement et les modifications nécessaires au logiciel."},{text:"Supprimer tous les tests de régression."},{text:"Effectuer seulement une inspection informelle."}],answer:1,explanation:"Une migration déclenche un test de maintenance. Il faut tester l'adaptation au nouvel environnement opérationnel ainsi que les modifications éventuelles du logiciel (chapitre 2.3)."},
+      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.1.1",question:"Quel produit est le plus approprié pour une analyse statique automatisée ?",options:[
+        {text:"Du code source avec une syntaxe structurée."},{text:"Une tierce partie exécutable dont l'accès est interdit."},{text:"Une discussion orale non enregistrée."},{text:"Un service tiers déjà livré."}],answer:0,explanation:"L'analyse statique convient aux produits ayant une structure vérifiable, comme du code ou du texte à syntaxe formelle. Le code exécutable tiers indisponible est cité comme exemple non approprié (chapitre 3.1.1)."},
+      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.1.3",question:"Quel constat est exclusif du test dynamique ?",options:[
+        {text:"Constater directement une variable non déclarée."},{text:"Mesurer l'efficacité de la performance à l'exécution."},{text:"Relever une faute d'orthographe dans une exigence."},{text:"Détecter une spécification contradictoire."}],answer:1,explanation:"Le test dynamique peut mesurer des caractéristiques dépendantes de l'exécution, comme l'efficacité de la performance. Le test statique peut notamment mesurer la maintenabilité sans exécution (chapitre 3.1.3)."},
+      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.2.2",question:"Après la revue individuelle, certaines anomalies sont discutées. Quelle activité vient ensuite si les critères de sortie sont atteints ?",options:[
+        {text:"Correction puis rapport de revue."},{text:"Nouveaux tests d'exécution uniquement."},{text:"Clôture du projet sans suivi."},{text:"Estimation à trois points."}],answer:0,explanation:"Le processus comprend planification, lancement, revue individuelle, communication/analyse, puis correction et rapport. Une fois les critères de sortie atteints, le produit peut être accepté (chapitre 3.2.2)."},
+      {chapter:"3 — Test statique",level:"K1",objective:"FL-3.2.3",question:"Quel rôle assume la responsabilité générale de la revue et organise lieu/date ?",options:[
+        {text:"Auteur."},{text:"Scribe."},{text:"Responsable de la revue."},{text:"Modérateur."}],answer:2,explanation:"Le responsable de la revue assume la responsabilité générale, décide qui participe et organise lieu et date (chapitre 3.2.3)."},
+      {chapter:"3 — Test statique",level:"K2",objective:"FL-3.2.4",question:"Quel type de revue est le plus formel et collecte des métriques pour améliorer le processus ?",options:[
+        {text:"Revue informelle."},{text:"Relecture technique."},{text:"Revue technique."},{text:"Inspection."}],answer:3,explanation:"L'inspection suit le processus générique complet, vise le maximum d'anomalies, recueille des métriques et interdit à l'auteur d'être réviseur ou scribe (chapitre 3.2.4)."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.1",question:"Champ montant : saisies valides de 1 à 100. Deux ensembles invalides sont possibles : 0 et inférieur, puis 101 et supérieur. Avec la couverture Each Choice, combien de tests au minimum faut-il pour couvrir chaque partition ?",options:[
+        {text:"1."},{text:"2."},{text:"3."},{text:"4."}],answer:2,explanation:"Il existe une partition valide [1..100] et deux partitions invalides : en dessous de 1 et au-dessus de 100. La couverture Each Choice exige qu'au moins une valeur de chaque partition soit exercée, donc trois tests (chapitre 4.2.1)."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.2",question:"Pour une entrée limitée à 18 ans inclus (valeur limite 18), quelle paire vérifie les deux éléments de la technique à 2 valeurs ?",options:[
+        {text:"17 et 18."},{text:"18 et 19."},{text:"18 et 21."},{text:"17 et 19."}],answer:1,explanation:"À une limite de 18, la technique à 2 valeurs couvre la limite 18 et sa voisine la plus proche appartenant à la partition adjacente : 19 si la limite basse est concernée (18 inclus). Dans une règle x ≥ 18, ces deux éléments sont 18 et 19 (chapitre 4.2.2)."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.3",question:"Une remise dépend de : client VIP (V/F) et panier ≥ 100 € (V/F). Combien de règles réalisables contient une table complète à entrée limitée ?",options:[
+        {text:"2."},{text:"3."},{text:"4."},{text:"8."}],answer:2,explanation:"Deux conditions booléennes produisent 2 × 2 = 4 combinaisons réalisables : VV, VF, FV et FF (chapitre 4.2.3)."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.4",question:"Dans une machine, l'état Brouillon permet l'événement Publier pour passer à Publié. Quel test offre une couverture minimale des transitions valides ?",options:[
+        {text:"Visiter tous les états sans passer par chaque transition."},{text:"Exercer la transition Brouillon → Publié."},{text:"Tenter toutes les transitions non valides uniquement."},{text:"Exécuter une boucle infinie sans événement."}],answer:1,explanation:"La couverture des transitions valides exige d'exercer toutes les transitions valides uniques. Une transition particulière comme Brouillon → Publié doit donc être exercée (chapitre 4.2.4)."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.3.2",question:"Une suite atteint 100 % de couverture des branches mais pas nécessairement tous les chemins spécifiques. Quelle affirmation est exacte ?",options:[
+        {text:"Elle atteint aussi 100 % de couverture des instructions."},{text:"Elle garantit qu'aucun défaut n'existe."},{text:"Elle est toujours inférieure à la couverture des instructions."},{text:"Elle ne couvre pas les décisions."}],answer:0,explanation:"La couverture des branches englobe la couverture des instructions : 100 % des branches implique 100 % des instructions, mais la réciproque n'est pas vraie (chapitre 4.3.2)."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.4.2",question:"Lors d'une session exploratoire limitée à 45 minutes, quel élément guide principalement le testeur ?",options:[
+        {text:"Une charte de test contenant des objectifs."},{text:"Une table de décision complète."},{text:"Un rapport de clôture finalisé."},{text:"Une couverture des instructions à 100 %."}],answer:0,explanation:"Le test exploratoire basé sur session utilise une charte avec des objectifs pour guider la découverte. Les tests sont conçus, exécutés et évalués simultanément (chapitre 4.4.2)."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.5.3",question:"Une User Story doit accepter une commande seulement si le stock est disponible. Quand faut-il créer les cas positifs et négatifs selon l'ATDD ?",options:[
+        {text:"Après implémentation, pour les transformer en exigences."},{text:"Avant implémentation, à partir des critères d'acceptation."},{text:"Uniquement après mise en production."},{text:"Pendant la clôture du projet."}],answer:1,explanation:"Dans l'ATDD, les cas sont créés avant l'implémentation à partir des critères d'acceptation. On commence par les cas positifs, puis les cas négatifs (chapitre 4.5.3)."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.1.3",question:"Quel couple distingue correctement critères d'entrée et critères de sortie ?",options:[
+        {text:"Entrée : disponibilité des ressources ; sortie : couverture atteinte."},{text:"Entrée : nombre de défauts résiduels ; sortie : disponibilité du personnel."},{text:"Entrée : rapport final ; sortie : User Story."},{text:"Les deux définissent uniquement le budget."}],answer:0,explanation:"Les critères d'entrée couvrent notamment les ressources disponibles et le niveau initial de qualité. Les critères de sortie couvrent l'exhaustivité et la clôture, comme la couverture atteinte (chapitre 5.1.3)."},
+      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.4",question:"Estimation en trois points : a=6, m=9, b=18 personnes-heures. Quelle est l'estimation finale ?",options:[
+        {text:"8."},{text:"10."},{text:"11."},{text:"12."}],answer:1,explanation:"E = (a + 4m + b) / 6 = (6 + 36 + 18) / 6 = 10 personnes-heures. L'écart type vaut (18 − 6) / 6 = 2 (chapitre 5.1.4)."},
+      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.5",question:"Un test prioritaire dépend d'un autre test moins prioritaire. Comment organiser l'exécution ?",options:[
+        {text:"Toujours exécuter le test prioritaire en premier."},{text:"Exécuter le test moins prioritaire dont dépend l'autre en premier."},{text:"Supprimer toute relation de dépendance."},{text:"Exécuter les tests dans l'ordre alphabétique."}],answer:1,explanation:"Les dépendances priment sur la priorité seule : si un test important dépend d'un test moins prioritaire, ce dernier doit être exécuté en premier (chapitre 5.1.5)."},
+      {chapter:"5 — Gestion",level:"K1",objective:"FL-5.2.1",question:"Un risque a une probabilité de 0,8 et un impact de 5. Avec le niveau calculé par multiplication, quelle réponse est exacte ?",options:[
+        {text:"Le niveau de risque est 4."},{text:"Le niveau de risque est 0,16."},{text:"Probabilité et impact ne peuvent pas être combinés."},{text:"Le niveau est toujours 65 %."}],answer:0,explanation:"Dans l'approche quantitative, le niveau de risque est obtenu en multipliant la probabilité par l'impact : 0,8 × 5 = 4 (chapitre 5.2.1)."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.2.2",question:"Quel élément est un risque projet plutôt qu'un risque produit ?",options:[
+        {text:"Une mauvaise expérience utilisateur."},{text:"Une vulnérabilité de sécurité."},{text:"Une estimation inexacte retardant la livraison."},{text:"Un calcul erroné."}],answer:2,explanation:"Une estimation inexacte est un problème projet lié au contrôle du projet. Les défauts fonctionnels, la mauvaise expérience et les vulnérabilités sont des risques produit (chapitre 5.2.2)."},
+      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.5.1",question:"Un rapport de défaut dynamique doit permettre la reproduction. Quel ensemble d'informations est indispensable ?",options:[
+        {text:"Seulement l'auteur du défaut."},{text:"Identifiant, objet testé, étapes, résultats attendu/réel et sévérité."},{text:"Uniquement la date de livraison."},{text:"Le plan de test entier sans contexte."}],answer:1,explanation:"Le rapport typique inclut identifiant, objet/environnement, contexte, étapes de reproduction, résultats attendu/réel, sévérité et priorité, avec d'autres données utiles (chapitre 5.5)."},
+      {chapter:"6 — Outils",level:"K2",objective:"FL-6.1.1",question:"Quel outil soutient directement la mesure automatisée de la couverture ?",options:[
+        {text:"Un outil de collaboration."},{text:"Un outil d'exécution des tests et de couverture."},{text:"Un outil de gestion des documents uniquement."},{text:"Un tableur utilisé sans cas de test."}],answer:1,explanation:"Les outils d'exécution des tests et de couverture facilitent l'exécution automatisée et la mesure objective de la couverture (chapitre 6.1)."},
+      {chapter:"6 — Outils",level:"K1",objective:"FL-6.2.1",question:"Quel risque peut apparaître lors de l'automatisation des tests ?",options:[
+        {text:"Des tests manuels deviennent automatiquement plus appropriés."},{text:"Une trop grande dépendance à l'outil peut ignorer la réflexion humaine critique."},{text:"Aucune maintenance n'est jamais nécessaire."},{text:"Les résultats réels deviennent toujours impossibles à comparer."}],answer:1,explanation:"L'un des risques cités est la dépendance excessive à l'outil au point d'ignorer la pensée critique humaine. Les autres risques concernent les coûts, le fournisseur et la compatibilité (chapitre 6.2)."},
+      {chapter:"Examen officiel — 1",level:"K1",objective:"FL-1.1.1",question:"Lequel des énoncés suivants décrit un objectif de test valide ?",options:[
+        {text:"Prouver qu'il n'y a pas de défauts non corrigés."},{text:"Prouver qu'il n'y aura pas de défaillance après la mise en production."},{text:"Réduire le niveau de risque d'une qualité logicielle insuffisante."},{text:"Vérifier qu'il n'existe aucune combinaison d'entrée non testée."}],answer:2,explanation:"Les tests réduisent le niveau de risque en détectant les défauts et les défaillances tout en renforçant la confiance dans la qualité. Il est impossible de prouver l'absence de défauts ou de garantir l'absence de défaillances futures. Le test exhaustif de toutes les combinaisons d'entrées est impossible."},
+      {chapter:"Examen officiel — 2",level:"K2",objective:"FL-1.2.1",question:"Quel énoncé donne un exemple d'activité de test contribuant au succès ?",options:[
+        {text:"Impliquer les testeurs dès les différentes activités du cycle de vie permet de détecter les défauts plus tôt."},{text:"Les testeurs ne dérangent pas les développeurs pendant qu'ils codent."},{text:"Les testeurs collaborent avec les utilisateurs finaux pour améliorer les rapports de défaut."},{text:"Les testeurs certifiés conçoivent nécessairement de meilleurs cas de test."}],answer:0,explanation:"L'implication précoce des testeurs améliore la compréhension des décisions de conception et permet une détection plus précoce des défauts. Les développeurs et testeurs doivent collaborer ; les utilisateurs finaux ne participent pas normalement aux tests de bas niveau ; la certification ne garantit pas la qualité de conception des tests."},
+      {chapter:"Examen officiel — 3",level:"K2",objective:"FL-1.3.1",question:"Des cas de régression inchangés ont été exécutés à chaque itération et aucun nouveau défaut n'est trouvé. Quel principe explique le scepticisme ?",options:[
+        {text:"Usure des tests."},{text:"L'illusion de l'absence de défaut."},{text:"Regroupement des défauts."},{text:"Le test exhaustif est impossible."}],answer:0,explanation:"L'usure des tests indique que la répétition des mêmes tests les rend progressivement inefficaces pour trouver de nouveaux défauts."},
+      {chapter:"Examen officiel — 4",level:"K2",objective:"FL-1.4.1",question:"Une équipe décide de vérifier si un paiement peut être partagé correctement entre plusieurs utilisateurs. Cette activité appartient à quoi ?",options:[
+        {text:"Planification des tests."},{text:"Analyse de test."},{text:"Conception des tests."},{text:"Exécution des tests."}],answer:1,explanation:"Définir cette condition de test fait partie de l'analyse de test. Estimer l'effort relève de la planification, dériver les données relève de la conception et analyser un écart relevé relève de l'exécution."},
+      {chapter:"Examen officiel — 5",level:"K2",objective:"FL-1.4.2",question:"Quels facteurs influencent significativement l'approche de test ?",options:[
+        {text:"i et ii."},{text:"i, iii et iv."},{text:"ii, iv et v."},{text:"iii et v."}],answer:1,explanation:"Le SDLC, les risques produit et les exigences réglementaires influencent significativement l'approche. Les défauts précédents ont moins d'influence directe, tout comme la configuration de l'environnement."},
+      {chapter:"Examen officiel — 6",level:"K2",objective:"FL-1.4.5",question:"Lesquelles de ces tâches appartiennent principalement au rôle de testeur ?",options:[
+        {text:"Configurer les environnements de test."},{text:"Maintenir le backlog produit."},{text:"Concevoir les solutions des exigences."},{text:"Créer le plan de test."},{text:"Analyser la base de test."}],answer:[0,4],explanation:"Configurer les environnements et analyser la base de test sont des tâches techniques du testeur. Le backlog appartient au Product Owner, les solutions à l'équipe de développement et le plan principalement au test manager."},
+      {chapter:"Examen officiel — 7",level:"K2",objective:"FL-1.5.1",question:"Parmi connaissance du domaine, vision produit, esprit d'équipe, planification de l'équipe et pensée critique, lesquelles sont les plus importantes pour un testeur ?",options:[
+        {text:"ii et iv."},{text:"i, iii et v."},{text:"i, ii et v."},{text:"iii et iv."}],answer:1,explanation:"La connaissance du domaine, l'esprit d'équipe et la pensée critique sont particulièrement importants. Créer la vision produit relève de l'analyste métier, et la planification du travail appartient au test manager ou à toute l'équipe Agile."},
+      {chapter:"Examen officiel — 8",level:"K1",objective:"FL-1.5.2",question:"Comment l'approche équipe intégrée apparaît-elle avec les représentants métier ?",options:[
+        {text:"Ils décident seuls de l'automatisation."},{text:"Les testeurs les aident à définir la stratégie."},{text:"Ils ne font pas partie de l'équipe intégrée."},{text:"Les testeurs les aident à créer des tests d'acceptation."}],answer:3,explanation:"Dans une approche équipe intégrée, les testeurs collaborent avec les représentants métier pour définir des tests d'acceptation appropriés."},
+      {chapter:"Examen officiel — 9",level:"K1",objective:"FL-2.1.2",question:"La règle « à chaque activité SDLC correspond une activité de test » s'applique dans quels modèles ?",options:[
+        {text:"Séquentiel uniquement."},{text:"Itératif uniquement."},{text:"Itératif et incrémental."},{text:"Séquentiel, incrémental et itératif."}],answer:3,explanation:"Cette règle s'applique indépendamment du modèle SDLC."},
+      {chapter:"Examen officiel — 10",level:"K1",objective:"FL-2.1.3",question:"Quelle affirmation décrit le mieux l'ATDD ?",options:[
+        {text:"Les critères d'acceptation utilisent généralement Given/When/Then."},{text:"Les tests sont surtout créés lors des tests de composants."},{text:"Les tests sont créés à partir des critères d'acceptation pour orienter le développement."},{text:"Les tests décrivent le comportement souhaité pour faciliter la compréhension."}],answer:2,explanation:"L'ATDD dérive les tests des critères d'acceptation avant l'implémentation afin d'orienter le développement."},
+      {chapter:"Examen officiel — 11",level:"K2",objective:"FL-2.1.5",question:"Lequel n'est pas un exemple de shift left ?",options:[
+        {text:"Revoir les exigences avant acceptation."},{text:"Écrire un test de composant avant son code."},{text:"Tester tôt l'efficacité des performances."},{text:"Rédiger des scripts avant la gestion de configuration."}],answer:3,explanation:"Les scripts de test doivent être placés sous gestion de configuration ; les créer avant ce processus est incohérent. Les autres options sont des pratiques shift left."},
+      {chapter:"Examen officiel — 12",level:"K2",objective:"FL-2.1.6",question:"Quel argument justifie des rétrospectives à chaque release ?",options:[
+        {text:"Les clients apprécient ces réunions."},{text:"Elles remplacent les retours utilisateurs."},{text:"Les faiblesses identifiées alimentent l'amélioration continue."},{text:"Elles reposent sur les valeurs XP de courage et de respect."}],answer:2,explanation:"Les rétrospectives permettent d'analyser les faiblesses du processus et de mettre en œuvre une amélioration continue."},
+      {chapter:"Examen officiel — 13",level:"K2",objective:"FL-2.2.1",question:"Associez les défaillances aux niveaux de test : besoins métier, communication entre composants, logique de module, règles métier.",options:[
+        {text:"1D, 2B, 3A, 4C"},{text:"1D, 2B, 3C, 4A"},{text:"1B, 2A, 3D, 4C"},{text:"1C, 2B, 3A, 4D"}],answer:0,explanation:"Les besoins métier correspondent aux tests d'acceptation, la communication aux tests d'intégration de composants, la logique aux tests de composants et les règles métier aux tests système."},
+      {chapter:"Examen officiel — 14",level:"K2",objective:"FL-2.2.3",question:"Parmi les cas successifs TC1-TC3, lesquels sont des tests de régression ?",options:[
+        {text:"4,7,8,9"},{text:"5,7"},{text:"4,6,8,9"},{text:"5,6"}],answer:1,explanation:"TC2 réussit dans l'exécution 1, donc le test 5 est une régression. TC1 réussit dans l'exécution 2, donc le test 7 est une régression. Les autres cas suivants les échecs sont des confirmations."},
+      {chapter:"Examen officiel — 15",level:"K2",objective:"FL-3.1.2",question:"Lequel n'est pas un avantage du test statique ?",options:[
+        {text:"La détection à un stade plus avancé rend les défauts moins coûteux."},{text:"Les corrections sont généralement moins coûteuses."},{text:"Il trouve des défauts de code invisibles aux tests dynamiques."},{text:"Il détecte lacunes et incohérences des exigences."}],answer:0,explanation:"C'est l'énoncé inverse : le test statique permet une détection plus précoce, donc moins coûteuse. Les autres options sont des avantages du test statique."},
+      {chapter:"Examen officiel — 16",level:"K1",objective:"FL-3.2.1",question:"Quel est un avantage d'un feedback précoce et fréquent ?",options:[
+        {text:"Améliorer les projets futurs."},{text:"Prioriser les exigences par les risques."},{text:"Mesurer la qualité des changements."},{text:"Éviter les malentendus sur les exigences."}],answer:3,explanation:"Un feedback rapide permet d'éviter les malentendus concernant les exigences."},
+      {chapter:"Examen officiel — 17",level:"K2",objective:"FL-3.2.4",question:"Une revue utilise un scribe, vise la qualité, est dirigée par l'auteur, avec préparation individuelle. Quel type est probable ?",options:[
+        {text:"Revue informelle"},{text:"Relecture technique"},{text:"Revue technique"},{text:"Inspection"}],answer:1,explanation:"La relecture technique peut être dirigée par l'auteur, vise la qualité et utilise une préparation individuelle. Une inspection ne permet pas cela."},
+      {chapter:"Examen officiel — 18",level:"K1",objective:"FL-3.2.5",question:"Quel énoncé n'est pas un facteur de réussite des revues ?",options:[
+        {text:"Accorder suffisamment de temps."},{text:"Diviser les grands produits."},{text:"Éviter les comportements hostiles."},{text:"Reconnaître et apprécier objectivement les défaillances."}],answer:3,explanation:"Les revues trouvent des défauts, pas des défaillances. Les autres énoncés sont des facteurs de réussite."},
+      {chapter:"Examen officiel — 19",level:"K2",objective:"FL-4.1.1",question:"Lequel décrit une technique basée sur l'expérience ?",options:[
+        {text:"Cas dérivés d'une conception détaillée."},{text:"Couverture mesurée sur une structure."},{text:"Technique fondée sur la connaissance du logiciel et du domaine."},{text:"Cas utilisés pour détecter les écarts d'exigences."}],answer:2,explanation:"Les techniques basées sur l'expérience utilisent fortement les connaissances du testeur sur l'application, le domaine et les défauts probables."},
+      {chapter:"Examen officiel — 20",level:"K3",objective:"FL-4.2.1",question:"Un formulaire filtre des étages et trois types de jardin. Seul le rez-de-chaussée accepte un jardin. Combien de cas couvrent chaque partition ?",options:[
+        {text:"3"},{text:"4"},{text:"5"},{text:"6"}],answer:1,explanation:"Deux cas couvrent petit et grand jardin au rez-de-chaussée. Deux cas couvrent premier étage et deuxièmement plus avec sans jardin. Total minimal : 4."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.2",question:"Un système attribue une note finale selon les plages 0-50, 51-60, 61-70, 71-80, 81-90 et 91-100. Les cas TC1=91, TC2=50, TC3=81, TC4=60, TC5=70 et TC6=80 ont été préparés. Quelle couverture des valeurs limites à deux valeurs est atteinte ?",options:[
+        {text:"50 %."},{text:"60 %."},{text:"33,3 %."},{text:"100 %."}],answer:0,explanation:"Il existe 12 valeurs limites : 0, 50, 51, 60, 61, 70, 71, 80, 81, 90, 91 et 100. Les six cas couvrent six de ces valeurs ; la couverture est donc 6/12 = 50 %."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.3",question:"Un magasin de vélos offre une réduction de 20 % aux membres, la supprime en cas de retard et offre un T-Shirt après 15 locations. Quelle règle décrit une situation impossible ?<br><table class=\"w-full border-collapse text-xs\"><tr><th class=\"border p-1\">Conditions</th><th class=\"border p-1\">R1</th><th class=\"border p-1\">R2</th><th class=\"border p-1\">R3</th><th class=\"border p-1\">R4</th><th class=\"border p-1\">R5</th><th class=\"border p-1\">R6</th><th class=\"border p-1\">R7</th><th class=\"border p-1\">R8</th></tr><tr><td class=\"border p-1\">Être membre</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td></tr><tr><td class=\"border p-1\">Date limite non respectée</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td></tr><tr><td class=\"border p-1\">15e location</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td><td class=\"border p-1\">F</td><td class=\"border p-1\">F</td><td class=\"border p-1\">V</td><td class=\"border p-1\">V</td></tr><tr><td class=\"border p-1\">20 % de réduction</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td></tr><tr><td class=\"border p-1\">T-Shirt</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td><td class=\"border p-1\"></td><td class=\"border p-1\">X</td><td class=\"border p-1\"></td></tr></table>",options:[
+        {text:"R4"},{text:"R2"},{text:"R6"},{text:"R8"}],answer:3,explanation:"R8 est impossible : il décrit un non-membre qui a dépassé la date limite et qui aurait la 15e location, avec aucune réduction ni T-Shirt attribué aux non-membres. R2, R4 et R6 représentent des situations compatibles avec les règles."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.2.4",question:"Dans un système démarrant en état INIT et terminant en OFF, les transitions test et error ne peuvent pas être dans le même cas. Quel nombre minimal de cas donne une couverture valide des transitions ?",options:[
+        {text:"4"},{text:"2"},{text:"7"},{text:"3"}],answer:3,explanation:"La réponse est 3 cas. Les transitions test et error ne peuvent pas être combinées dans un même cas, et les deux transitions done ne peuvent pas être réalisées l'une puis l'autre. Exemple : TC1 test/done, TC2 run/error/done, TC3 run/pause/resume/pause/done."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.3.1",question:"Une suite atteint une couverture de 100 % des instructions. Quelle conséquence est exacte ?",options:[
+        {text:"Chaque instruction de décision du code a été évaluée au moins une fois."},{text:"Ajouter des cas garantit une couverture plus élevée."},{text:"Tous les chemins du code ont été exécutés."},{text:"Toutes les combinaisons d'entrée ont été testées."}],answer:0,explanation:"Une couverture des instructions de 100 % signifie que chaque instruction exécutable a été exécutée au moins une fois. Elle ne signifie pas que tous les chemins, toutes les branches ou toutes les valeurs d'entrée ont été testés."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.3.3",question:"Lequel des énoncés suivants n'est pas vrai pour les tests boîte blanche ?",options:[
+        {text:"Toute l'implémentation du logiciel est prise en compte."},{text:"Les métriques de couverture permettent d'ajouter des tests."},{text:"Les techniques boîte blanche peuvent soutenir des tests statiques."},{text:"Les tests boîte blanche identifient les exigences absentement implémentées."}],answer:3,explanation:"Les tests boîte blanche sont basés sur la structure et peuvent ne pas détecter les exigences entièrement absentes de l'implémentation. Les autres énoncés décrivent des forces ou applications exactes des tests boîte blanche."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.4.1",question:"Quel énoncé décrit le mieux l'estimation d'erreurs ?",options:[
+        {text:"Elle utilise la connaissance des défauts passés et des erreurs typiques des développeurs."},{text:"Elle utilise uniquement l'expérience personnelle du testeur en développement."},{text:"Elle consiste à deviner les erreurs d'interaction des utilisateurs."},{text:"Elle exige de reproduire rapidement la tâche de développement."}],answer:0,explanation:"L'estimation d'erreurs repose sur la connaissance du testeur, les défauts passés, les erreurs typiques des développeurs et les défaillances d'applications similaires. Elle n'est pas limitée à l'expérience personnelle du testeur ni à l'utilisabilité."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.4.2",question:"Une livraison est retardée, les exigences complètes sont absentes et des résultats sont demandés rapidement. Quelle technique est la plus adaptée ?",options:[
+        {text:"Test basé sur des checklists."},{text:"Estimation d'erreurs."},{text:"Test exploratoire."},{text:"Test de branche."}],answer:2,explanation:"Le test exploratoire est adapté aux spécifications insuffisantes ou peu nombreuses et aux fortes contraintes de temps. Les checklists peuvent être indisponibles, l'estimation d'erreurs manque d'informations passées fiables et le test de branche n'exploite pas directement la connaissance du domaine."},
+      {chapter:"4 — Analyse",level:"K2",objective:"FL-4.5.2",question:"Quel énoncé décrit le mieux la documentation des critères d'acceptation ?",options:[
+        {text:"Utiliser une rétrospective pour déterminer les besoins."},{text:"Utiliser Given/When/Then pour décrire un exemple de condition de test."},{text:"Utiliser uniquement la communication verbale."},{text:"Documenter les risques dans le plan de test."}],answer:1,explanation:"Given/When/Then est un format orienté scénario couramment utilisé pour documenter les critères d'acceptation. La communication verbale ne suffit pas pour les documenter durablement, les risques ne sont pas des critères d'acceptation et les rétrospectives améliorent le processus."},
+      {chapter:"4 — Analyse",level:"K3",objective:"FL-4.5.3",question:"Dans une User Story d'éditeur, deux critères sont la modification du document et son enregistrement. Quel est le meilleur exemple de test ATDD ?",options:[
+        {text:"Tester l'enregistrement après modification du document."},{text:"Tester la connexion du propriétaire du contenu."},{text:"Tester la programmation de la publication."},{text:"Tester la réattribution du rôle."}],answer:0,explanation:"Ce test couvre deux critères d'acceptation explicites : modifier le contenu puis enregistrer les modifications. Les autres options concernent le propriétaire, une fonctionnalité non prévue ou une réattribution différente."},
+      {chapter:"5 — Gestion",level:"K1",objective:"FL-5.1.2",question:"Comment les testeurs ajoutent-ils de la valeur à la planification des itérations et releases ?",options:[
+        {text:"Ils déterminent la priorité des User Stories."},{text:"Ils ne se concentrent que sur les aspects fonctionnels."},{text:"Ils participent à l'identification et à l'évaluation détaillées des risques des User Stories."},{text:"Ils garantissent automatiquement la qualité grâce aux tests précoces."}],answer:2,explanation:"Les testeurs participent à l'analyse détaillée des risques des User Stories. Les priorités sont définies par les parties prenantes, et les testeurs couvrent aussi les aspects non fonctionnels."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.1.3",question:"Quels sont les deux critères de sortie pour conclure les tests d'un système ?",options:[
+        {text:"L'environnement de test est prêt."},{text:"Le testeur peut se connecter à l'objet de test."},{text:"La densité de défauts estimée est atteinte."},{text:"Les exigences utilisent Given/When/Then."},{text:"Les tests de régression sont automatisés."}],answer:[2,4],explanation:"La densité de défauts estimée est une mesure de complétude et l'automatisation des tests de régression est un critère de complétude. Les autres options sont des préconditions ou critères d'entrée."},
+      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.4",question:"Estimation en trois points : optimiste 2, probable 11, pessimiste 14 personnes-heures. Quelle est l'estimation finale ?",options:[
+        {text:"9 personnes-heures."},{text:"14 personnes-heures."},{text:"11 personnes-heures."},{text:"10 personnes-heures."}],answer:3,explanation:"E = (2 + 4 × 11 + 14) / 6 = 10 personnes-heures."},
+      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.1.5",question:"Dans une application mobile, TC1 choisit la nourriture, TC2 un restaurant, TC3 obtient une direction, TC4 appelle et TC5 réserve. Quel cas doit être exécuté en troisième ?",options:[
+        {text:"TC3"},{text:"TC5"},{text:"TC2"},{text:"TC1"}],answer:0,explanation:"TC1 puis TC2 satisfont les dépendances. Ensuite TC3, priorité 1, est exécuté avant TC4 et TC5."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.1.7",question:"Associez les catégories aux quadrants Agile : utilisabilité, composants, fonctionnels, fiabilité.",options:[
+        {text:"1C, 2A, 3B, 4D"},{text:"1D, 2A, 3C, 4B"},{text:"1C, 2B, 3D, 4A"},{text:"1D, 2B, 3C, 4A"}],answer:0,explanation:"Utilisabilité = Q3, composants = Q1, fonctionnels = Q2, fiabilité = Q4."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.2.4",question:"Un risque de temps de réponse long est atténué par des tests de performance indépendants et des tests alpha/bêta. Quelle réponse au risque est proposée ?",options:[
+        {text:"Acceptation."},{text:"Plan de contingence."},{text:"Atténuation du risque."},{text:"Transfert du risque."}],answer:2,explanation:"Ces actions de test sont des mesures d'atténuation visant à réduire le niveau de risque."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.3.3",question:"Quel produit permet de montrer le travail accompli et le travail restant pendant une itération Agile ?",options:[
+        {text:"Critères d'acceptation."},{text:"Rapport de défaut."},{text:"Rapport de complétude."},{text:"Burndown chart."}],answer:3,explanation:"Le burndown chart représente graphiquement le travail restant en fonction du temps."},
+      {chapter:"5 — Gestion",level:"K2",objective:"FL-5.4.1",question:"Quel processus permet de créer une nouvelle version d'un script de test automatisé dans le référentiel ?",options:[
+        {text:"Gestion de la traçabilité."},{text:"Tests de maintenance."},{text:"Gestion de la configuration."},{text:"Ingénierie des exigences."}],answer:2,explanation:"La gestion de la configuration identifie, contrôle les versions et suit les éléments de test."},
+      {chapter:"5 — Gestion",level:"K3",objective:"FL-5.5.1",question:"Un rapport indique que l'application se bloque après une saisie spéciale. Quelles informations critiques manquent ?",options:[
+        {text:"Résultat attendu et résultat réel."},{text:"Référence et statut."},{text:"Environnement de test et élément de test."},{text:"Priorité et sévérité."}],answer:2,explanation:"Le rapport ne précise pas l'environnement, ni l'application exacte et sa version affectée. Ces informations sont nécessaires pour reproduire et diagnostiquer l'anomalie."},
+      {chapter:"6 — Outils",level:"K2",objective:"FL-6.1.1",question:"À quelle activité un outil de préparation des données apporte-t-il son soutien ?",options:[
+        {text:"Surveillance et contrôle."},{text:"Analyse et conception."},{text:"Implémentation des tests."},{text:"Clôture des tests."}],answer:2,explanation:"Préparer les données fait partie de l'implémentation des tests, qui crée ou acquiert le testware nécessaire à l'exécution."},
+      {chapter:"6 — Outils",level:"K1",objective:"FL-6.2.1",question:"Quel énoncé décrit un risque potentiel de l'automatisation ?",options:[
+        {text:"Introduction de régressions inconnues en production."},{text:"Efforts de maintenance sous-estimés."},{text:"Fiabilité insuffisante des outils de test."},{text:"Réduction du temps des tests manuels."}],answer:1,explanation:"Une mauvaise allocation des efforts de maintenance des logiciels de test est un risque explicite. La réduction des tests manuels est un avantage."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.1.2",question:"Vous devez analyser et corriger les causes de défaillances d'un nouveau système. Quelle activité exercez-vous ?",options:[
+        {text:"Débogage."},{text:"Test logiciel."},{text:"Élicitation des exigences."},{text:"Gestion des défauts."}],answer:0,explanation:"Le débogage consiste à trouver, analyser et supprimer les causes des défaillances. Le test ne résout pas directement les causes."},
+      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-1.2.2",question:"Le service de test est appelé service d'assurance qualité. Quelle affirmation est correcte ?",options:[
+        {text:"Les termes sont identiques."},{text:"Les activités sont identiques."},{text:"Le test comprend toutes les activités qualité."},{text:"Les tests détectent les défauts tandis que l'assurance qualité améliore les processus."}],answer:3,explanation:"Le test est orienté produit et détection des défauts ; l'assurance qualité est préventive et orientée processus."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.2.3",question:"Une borne supérieure mal codée est-elle une cause racine, une défaillance, une erreur ou un défaut ?",options:[
+        {text:"Cause racine."},{text:"Défaillance."},{text:"Erreur."},{text:"Défaut."}],answer:3,explanation:"Le problème dans le code est un défaut. L'acceptation d'une valeur invalide est une défaillance ; l'erreur est le raisonnement erroné ; la cause racine est la distraction."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.4.3",question:"Une charte de test explore une page d'inscription avec des données invalides. Quelle activité produit ce testware ?",options:[
+        {text:"Planification."},{text:"Pilotage."},{text:"Analyse."},{text:"Conception des tests."}],answer:3,explanation:"Une charte de test est un produit de la conception des tests."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.4.4",question:"Quel exemple illustre le mieux la traçabilité ?",options:[
+        {text:"L'analyse d'impact informe sur l'exhaustivité."},{text:"La traçabilité donne le risque résiduel."},{text:"L'analyse d'impact sélectionne les cas de régression."},{text:"La traçabilité sélectionne les données de test."}],answer:2,explanation:"L'analyse d'impact aide à sélectionner les bons cas de test pour les régressions."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-1.5.3",question:"Quel énoncé décrit le mieux un avantage de l'indépendance ?",options:[
+        {text:"Attribuer toute la qualité à l'équipe indépendante."},{text:"Les équipes externes ignorent les délais."},{text:"Éliminer toute communication avec les développeurs."},{text:"Remettre en question les hypothèses liées aux spécifications ambiguës."}],answer:3,explanation:"Un testeur indépendant peut vérifier et remettre en question les hypothèses des développeurs."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.1.1",question:"Dans un modèle séquentiel, lesquelles sont réalisables tôt dans le SDLC ?",options:[
+        {text:"Tests dynamiques."},{text:"Tests statiques."},{text:"Planification des tests."},{text:"Tests d'acceptation."},{text:"Tests de maintenance."}],answer:[1,2],explanation:"Les revues précoces et la planification peuvent être réalisées tôt dans un SDLC séquentiel."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.1.4",question:"Lesquels sont des avantages DevOps ?",options:[
+        {text:"Lancement plus rapide."},{text:"Plus de tests manuels."},{text:"Logiciel exécutable disponible."},{text:"Moins de tests de régression."},{text:"Automatisation peu coûteuse."}],answer:[0,2],explanation:"DevOps accélère la livraison et améliore la disponibilité du logiciel exécutable. Les autres affirmations sont fausses."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.2.2",question:"Une exigence impose qu'une commande soit traitée en moins de 10 secondes dans 95 % des cas. Quel test est effectué ?",options:[
+        {text:"Fonctionnel."},{text:"Non fonctionnel de performance."},{text:"Fonctionnel via l'interface."},{text:"Structurel."}],answer:1,explanation:"Il s'agit d'une caractéristique non fonctionnelle de performance."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-2.3.1",question:"Lors du retrait d'un système, quand tester la migration des données ?",options:[
+        {text:"Tests de maintenance."},{text:"Tests de régression."},{text:"Tests de composants."},{text:"Tests d'intégration."}],answer:0,explanation:"La migration de données lors de la mise hors service relève des tests de maintenance."},
+      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-3.1.1",question:"Quels produits d'activités peuvent être examinés ?",options:[
+        {text:"i et iv."},{text:"i, ii, iii et iv."},{text:"i, ii, iii et v."},{text:"iii, iv et v."}],answer:2,explanation:"Les exigences, le calendrier, le budget et les User Stories peuvent être examinés. Le code exécutable tiers peut ne pas être disponible."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-3.1.3",question:"Vrai pour les tests statiques : i. comportement externe, ii. norme de codage, iii. défaillances à l'exécution, iv. défauts précoces, v. couverture sécurité.",options:[
+        {text:"i, iv, v."},{text:"i, iii, iv."},{text:"ii, iii."},{text:"ii, iv, v."}],answer:3,explanation:"Les écarts de normes, les défauts précoces et les lacunes de couverture sont adaptés aux tests statiques."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-3.2.2",question:"Quelle affirmation concernant une revue formelle est vraie ?",options:[
+        {text:"Certaines revues n'ont qu'un rôle."},{text:"Le processus comporte plusieurs activités."},{text:"Les documents sont distribués pendant la réunion."},{text:"Les défauts ne sont pas signalés."}],answer:1,explanation:"Une revue formelle suit plusieurs activités structurées."},
+      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-3.2.3",question:"Quelle tâche le management assume-t-il lors d'une revue formelle ?",options:[
+        {text:"Responsabilité globale."},{text:"Décider ce qui doit être revu."},{text:"Diriger la réunion."},{text:"Enregistrer les décisions."}],answer:1,explanation:"Le manager décide du périmètre et fournit les ressources."},
+      {chapter:"Annexe — Supplémentaires",level:"K3",objective:"FL-4.2.2",question:"Pour T entre 11 et 13, avec une analyse à trois valeurs autour de 11,12,13, quel ensemble minimal teste 100 % ?",options:[
+        {text:"11,12,13."},{text:"10,12,14."},{text:"10,11,12,13,14."},{text:"10,11,13,14."}],answer:2,explanation:"Les valeurs limites 11,12,13 nécessitent leurs voisins, soit l'ensemble minimal 10 à 14."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-4.3.2",question:"Quelle affirmation sur les branches est correcte ?",options:[
+        {text:"Une couverture branche est possible sans cas."},{text:"Les branches inconditionnelles suffisent."},{text:"100 % instructions implique 100 % branches."},{text:"100 % branches couvre tous les résultats de décision."}],answer:3,explanation:"Une couverture de 100 % des branches couvre tous les résultats des décisions."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-4.4.3",question:"Une application bancaire est évaluée selon une liste générale des meilleures pratiques d'utilisabilité. Quelle technique est utilisée ?",options:[
+        {text:"Boîte noire."},{text:"Exploratoire."},{text:"Basée sur une checklist."},{text:"Estimation d'erreurs."}],answer:2,explanation:"La liste des conditions de test à vérifier systématiquement constitue une checklist."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-4.5.1",question:"Quelle approche collaborative décrit le mieux la rédaction des User Stories ?",options:[
+        {text:"Créées par les testeurs et acceptées par les métier."},{text:"Créées par les représentants métier, développeurs et testeurs."},{text:"Créées par les métier puis vérifiées."},{text:"Créées selon INVEST."}],answer:1,explanation:"Toutes les parties prenantes créent les User Stories en collaboration."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.1.1",question:"Une partie du plan exige des tests de composants, 100 % de couverture des branches pour les composants critiques. À quelle partie appartient-elle ?",options:[
+        {text:"Communication."},{text:"Registre des risques."},{text:"Contexte."},{text:"Approche de test."}],answer:3,explanation:"Niveaux de test et critères de couverture appartiennent à l'approche de test."},
+      {chapter:"Annexe — Supplémentaires",level:"K3",objective:"FL-5.1.4",question:"Après deux tours sans consensus, le troisième tour produit majoritairement 13. Quelle prochaine étape est la meilleure ?",options:[
+        {text:"Le Product Owner décide."},{text:"Accepter 13."},{text:"Le consensus est atteint."},{text:"Retirer la fonctionnalité."}],answer:1,explanation:"Avec une faible variation et l'accord des règles locales, on peut accepter la valeur ayant le plus de votes."},
+      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-5.1.6",question:"Quelle affirmation sur la pyramide de tests est vraie ?",options:[
+        {text:"Beaucoup plus de tests aux niveaux inférieurs."},{text:"Chaque test inférieur couvre une grande fonctionnalité."},{text:"Elle distribue les types de test sur le SDLC."},{text:"Elle n'impacte pas l'automatisation."}],answer:0,explanation:"La pyramide met l'accent sur un volume élevé de petits tests aux niveaux inférieurs."},
+      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-5.2.1",question:"Un risque a un impact très élevé, mais sa probabilité est inconnue. Que peut-on dire ?",options:[
+        {text:"Probabilité très élevée."},{text:"Probabilité très faible."},{text:"Aucune conclusion : les deux facteurs sont indépendants."},{text:"La probabilité n'est pas nécessaire."}],answer:2,explanation:"L'impact ne permet pas d'inférer la probabilité."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.2.2",question:"La liste contient transfert de testeurs, normes de sécurité, temps de réponse, attentes métier erronées et problèmes d'accessibilité. Quels sont les risques projet ?",options:[
+        {text:"i, iv."},{text:"iv, v."},{text:"i, iii."},{text:"ii, v."}],answer:0,explanation:"Le transfert de testeurs est un risque humain projet ; les attentes erronées sont un risque projet. Les autres sont des risques produit."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.2.3",question:"Quel exemple illustre l'influence de l'analyse des risques produit sur les tests ?",options:[
+        {text:"Surveiller les risques."},{text:"Décision architecturale open-source."},{text:"Calcul du risque résiduel."},{text:"Tests détaillés de performance dès le début."}],answer:3,explanation:"Un niveau élevé de risque performance déclenche une plus grande exhaustivité et des tests détaillés précoces."},
+      {chapter:"Annexe — Supplémentaires",level:"K1",objective:"FL-5.3.1",question:"Quelles sont les deux mesures courantes de qualité de l'objet de test ?",options:[
+        {text:"Nombre de défauts constatés."},{text:"Effort/conception."},{text:"Procédures exécutées."},{text:"Densité de défauts."},{text:"Temps de réparation."}],answer:[0,3],explanation:"Le nombre de défauts et la densité des défauts sont liés à la qualité du produit."},
+      {chapter:"Annexe — Supplémentaires",level:"K2",objective:"FL-5.3.2",question:"Quelle information est la moins utile aux représentants métier dans un rapport d'avancement ?",options:[
+        {text:"Obstacles."},{text:"Couverture des branches."},{text:"Progression."},{text:"Nouveaux risques."}],answer:1,explanation:"La couverture des branches est une métrique technique peu utile aux représentants métier."}
+    ];
+
+    let deck = [];
+    let current = 0;
+    let correct = 0;
+    let answered = 0;
+    let selected = null;
+    let locked = false;
+    let sessionNumber = 0;
+
+    const $ = id => document.getElementById(id);
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareDeck() {
+      deck = shuffle(questions).map(q => {
+        const indexes = q.options.map((_, i) => i);
+        const shuffledIndexes = shuffle(indexes);
+        const correctIndexes = Array.isArray(q.answer) ? q.answer : [q.answer];
+        return {
+          ...q,
+          shuffledOptions: shuffledIndexes.map(i => ({ ...q.options[i], originalIndex: i })),
+          answerIndexes: correctIndexes.map(i => shuffledIndexes.indexOf(i))
+        };
+      });
+    }
+
+    function rate() {
+      return answered ? Math.round((correct / answered) * 100) : 0;
+    }
+
+    function updateStats() {
+      const value = rate();
+      $("scoreTop").textContent = value + "%";
+      $("scoreTop").className = "text-lg font-black " + (value >= 65 ? "text-emerald" : "text-coral");
+      $("successFill").style.width = answered ? value + "%" : "0%";
+      $("questionTop").textContent = "Question " + (current + 1);
+    }
+
+    function renderQuestion() {
+      locked = false;
+      selected = deck[current].answerIndexes && deck[current].answerIndexes.length > 1 ? new Set() : null;
+      const q = deck[current];
+      $("quizCard").classList.remove("fade-in");
+      void $("quizCard").offsetWidth;
+      $("quizCard").classList.add("fade-in");
+      $("chapterBadge").textContent = q.chapter;
+      $("chapterTop").textContent = q.chapter;
+      $("levelBadge").textContent = q.level;
+      $("objectiveText").textContent = q.objective;
+      $("questionText").textContent = q.question;
+      $("questionCount").textContent = (current + 1) + " / " + deck.length;
+      $("validateButton").disabled = true;
+      $("validateButton").classList.remove("hidden");
+      $("validateButton").classList.add("bg-slate-200","text-slate-400");
+      $("validateButton").classList.remove("bg-indigo-550","text-white");
+      $("nextButton").classList.add("hidden");
+      $("feedback").classList.add("hidden");
+      $("wrongReasons").innerHTML = "";
+
+      $("options").innerHTML = "";
+      q.shuffledOptions.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-card locked-off flex w-full items-start gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-left";
+        button.setAttribute("role", "radio");
+        button.setAttribute("aria-checked", "false");
+        button.dataset.index = index;
+        button.innerHTML = '<span class="option-letter mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs font-black text-slate-500">' + String.fromCharCode(65 + index) + '</span><span class="pt-1 text-sm font-semibold leading-5 text-slate-700 sm:text-[15px]">' + option.text + '</span>';
+        button.addEventListener("click", () => selectOption(index));
+        $("options").appendChild(button);
+      });
+      updateStats();
+    }
+
+    function selectOption(index) {
+      if (locked) return;
+      const q = deck[current];
+      const isMultiple = q.answerIndexes && q.answerIndexes.length > 1;
+      if (isMultiple) {
+        if (!selected) selected = new Set();
+        if (selected.has(index)) selected.delete(index);
+        else selected.add(index);
+      } else {
+        selected = index;
+      }
+      [...$("options").children].forEach((button, i) => {
+        const isSelected = isMultiple ? selected.has(i) : i === selected;
+        button.setAttribute("aria-checked", isSelected ? "true" : "false");
+        const letter = button.querySelector(".option-letter");
+        if (isSelected) {
+          button.className = "option-card flex w-full items-start gap-3 rounded-xl border-2 border-indigo-550 bg-indigo-50 px-4 py-3 text-left";
+          letter.className = "option-letter mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-indigo-550 text-xs font-black text-white";
+        } else {
+          button.className = "option-card flex w-full items-start gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-left";
+          letter.className = "option-letter mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs font-black text-slate-500";
+        }
+      });
+      $("validateButton").disabled = isMultiple ? selected.size === 0 : selected === null;
+      $("validateButton").classList.remove("bg-slate-200","text-slate-400");
+      $("validateButton").classList.add("bg-indigo-550","text-white");
+    }
+
+    function validateAnswer() {
+      if (selected === null || (selected instanceof Set && selected.size === 0) || locked) return;
+      locked = true;
+      const q = deck[current];
+      const isCorrect = selected instanceof Set
+        ? selected.size === q.answerIndexes.length && q.answerIndexes.every(i => selected.has(i))
+        : q.answerIndexes.includes(selected);
+      answered++;
+      if (isCorrect) correct++;
+
+      [...$("options").children].forEach((button, i) => {
+        button.classList.add("locked");
+        if (q.answerIndexes.includes(i)) {
+          button.classList.add("correct");
+          button.querySelector(".option-letter").className = "option-letter mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald text-xs font-black text-white";
+        } else if ((selected instanceof Set ? selected.has(i) : i === selected)) {
+          button.classList.add("wrong");
+          button.querySelector(".option-letter").className = "option-letter mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-coral text-xs font-black text-white";
+        } else {
+          button.classList.add("dimmed");
+        }
+      });
+
+      $("feedback").classList.remove("hidden");
+      $("feedback").className = "mt-5 rounded-2xl border p-5 " + (isCorrect ? "border-emerald/30 bg-emerald/5" : "border-coral/30 bg-coral/5");
+      $("feedbackIcon").className = "grid h-7 w-7 place-items-center rounded-full text-sm font-black " + (isCorrect ? "bg-emerald text-white" : "bg-coral text-white");
+      $("feedbackIcon").textContent = isCorrect ? "✓" : "×";
+      $("feedbackTitle").textContent = isCorrect ? "Bonne réponse" : "Ce n'est pas la bonne réponse";
+      $("feedbackTitle").className = "font-black " + (isCorrect ? "text-emerald" : "text-coral");
+      $("explanation").textContent = q.explanation;
+
+      const wrongOptions = q.shuffledOptions
+        .map((option, i) => ({ option, i }))
+        .filter(item => !q.answerIndexes.includes(item.i));
+      $("wrongReasons").innerHTML = '<p class="mb-2 text-xs font-black uppercase tracking-wider text-slate-400">Pourquoi les autres options sont fausses</p>' +
+        wrongOptions.map(({option, i}) => {
+          const original = q.options[option.originalIndex];
+          const reason = original.reason || ("Cette option ne correspond pas à la règle, à la définition ou à la procédure du syllabus appliquée dans cette mise en situation.");
+          return '<p class="text-xs leading-5 text-slate-600"><span class="mr-1 font-black text-slate-700">' + String.fromCharCode(65+i) + '.</span><span class="font-semibold">' + reason + '</span></p>';
+        }).join("");
+
+      $("validateButton").classList.add("hidden");
+      $("nextButton").classList.remove("hidden");
+      updateStats();
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current >= deck.length) {
+        sessionNumber++;
+        prepareDeck();
+        current = 0;
+      }
+      renderQuestion();
+    }
+
+    function endSession() {
+      const value = rate();
+      $("summaryCorrect").textContent = correct;
+      $("summaryWrong").textContent = answered - correct;
+      $("summaryRate").textContent = (answered ? value : 0) + "%";
+      $("summaryModal").classList.remove("hidden");
+      $("summaryModal").classList.add("flex");
+    }
+
+    function restartSession() {
+      prepareDeck();
+      current = 0;
+      correct = 0;
+      answered = 0;
+      sessionNumber++;
+      $("summaryModal").classList.add("hidden");
+      $("summaryModal").classList.remove("flex");
+      renderQuestion();
+    }
+
+    $("validateButton").addEventListener("click", validateAnswer);
+    $("nextButton").addEventListener("click", nextQuestion);
+    $("endButton").addEventListener("click", endSession);
+    $("restartButton").addEventListener("click", restartSession);
+    $("summaryModal").addEventListener("click", e => { if (e.target === $("summaryModal")) { $("summaryModal").classList.add("hidden"); $("summaryModal").classList.remove("flex"); } });
+
+    prepareDeck();
+    renderQuestion();
+  </script>
+</body>
+</html>
